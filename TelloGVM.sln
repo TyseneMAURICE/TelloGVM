@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36203.30 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelloConsole", "TelloConsole\TelloConsole.csproj", "{8DDD4338-864D-44D8-A425-707B229AA8BF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TelloGUI", "TelloGUI\TelloGUI.csproj", "{C15468E0-C43E-49F4-A07D-235EE2F7A7EA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{8DDD4338-864D-44D8-A425-707B229AA8BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8DDD4338-864D-44D8-A425-707B229AA8BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8DDD4338-864D-44D8-A425-707B229AA8BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C15468E0-C43E-49F4-A07D-235EE2F7A7EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C15468E0-C43E-49F4-A07D-235EE2F7A7EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C15468E0-C43E-49F4-A07D-235EE2F7A7EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C15468E0-C43E-49F4-A07D-235EE2F7A7EA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
