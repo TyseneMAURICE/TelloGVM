@@ -2,9 +2,40 @@ namespace TelloGUI
 {
     public partial class Principale : Form
     {
+        TelloLibrary.Tello drone = new TelloLibrary.Tello("192.168.10.1");
         public Principale()
         {
             InitializeComponent();
+        }
+
+        private void Principale_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void FlecheHaut_Click(object sender, EventArgs e)
+        {
+            drone.MoveForward(20);
+        }
+
+        private void FlecheGauche_Click(object sender, EventArgs e)
+        {
+            drone.MoveLeft(20);
+        }
+
+        private void flecheDroite_Click(object sender, EventArgs e)
+        {
+            drone.MoveRight(20);
+        }
+
+        private void FlecheBas_Click(object sender, EventArgs e)
+        {
+            drone.MoveBackward(20);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            drone.TakeOff();
         }
     }
 }
