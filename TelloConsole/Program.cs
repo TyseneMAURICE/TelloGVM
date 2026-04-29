@@ -6,39 +6,51 @@ namespace TelloConsole
 {
     internal class Program
     {
+
         static void Main(string[] args)
         {
+            //-----[ VARIABLES ]-----\\
+            String SaisiClavier1 = " ";
             String ipAddress = "192.168.10.1";
-            Tello drone = new Tello(ipAddress);
+            int  distance = 10;
+            int degres = 45;
 
-            Console.WriteLine("oui");
+            //-----[ Initialisation ]-----\\
+            Tello drone = new Tello(ipAddress);
             TelloConsole.TelloVol CommandeDeVol;
             TelloLibrary.MoveAction moveAction;
 
-            Console.WriteLine("1 = Avancer , 2 = reculer , 3.= gauche, 4 = droite, 5 = haut, 6 = descendre");
-            String SaisiClavier = Console.ReadLine();
-            int choix = Convert.ToInt32(SaisiClavier);
-
+            
+            
+            //-----[ MENU DE VOL ]-----\\
+            Console.WriteLine("Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Tourner à gauche, E = Tourner à droite");
+            SaisiClavier1 = Console.ReadLine();
             while (true)
             {
-                switch (choix)
+                switch (SaisiClavier1)
                 {
-                    case 1:
-                        drone.MoveForward(10);
-                        break;
-                    case 2:
-                        break;
-                    case 3:
+                    case "z":
+                        TelloVol.MouvementAvant(distance, drone);
 
                         break;
-                    case 4:
-
+                    case "s":
+                        TelloVol.MouvementArriere(distance, drone);
                         break;
-                    case 5:
-                        drone.MoveUp(10);
-                        break;
-                    case 6:
 
+                    case "q":
+                        TelloVol.MouvementGauche(distance, drone);
+                        break;
+
+                    case "d":
+                        TelloVol.MouvementDroite(distance, drone);
+                        break;
+
+                    case "a":
+                        TelloVol.RotationGauche(degres, drone);
+                        break;
+
+                    case "e":
+                        TelloVol.RotationDroite(degres, drone);
                         break;
 
                 }
