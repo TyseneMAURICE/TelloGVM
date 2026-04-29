@@ -1,6 +1,7 @@
 ﻿using System.Net;
 using System.Text;
 using TelloLibrary;
+using ProgramTello;
 
 namespace TelloConsole
 {
@@ -11,7 +12,7 @@ namespace TelloConsole
             String ipAddress = "192.168.10.1";
             Tello drone = new Tello(ipAddress);
 
-            ProgramTello programTello = new ProgramTello();
+            ProgrammeTello programTello = new ProgrammeTello();
 
             // connection au Tello
             programTello.connectionTello(ipAddress);
