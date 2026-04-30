@@ -42,6 +42,7 @@
             Descendre = new Button();
             Htello = new Label();
             label1 = new Label();
+            Atterrir = new Button();
             SuspendLayout();
             // 
             // flecheDroite
@@ -132,7 +133,7 @@
             // 
             // Monter
             // 
-            Monter.Location = new Point(12, 161);
+            Monter.Location = new Point(12, 203);
             Monter.Name = "Monter";
             Monter.Size = new Size(75, 23);
             Monter.TabIndex = 11;
@@ -142,7 +143,7 @@
             // 
             // Descendre
             // 
-            Descendre.Location = new Point(12, 190);
+            Descendre.Location = new Point(12, 242);
             Descendre.Name = "Descendre";
             Descendre.Size = new Size(75, 23);
             Descendre.TabIndex = 12;
@@ -168,11 +169,22 @@
             label1.TabIndex = 14;
             label1.Text = "label1";
             // 
+            // Atterrir
+            // 
+            Atterrir.Location = new Point(12, 161);
+            Atterrir.Name = "Atterrir";
+            Atterrir.Size = new Size(75, 23);
+            Atterrir.TabIndex = 15;
+            Atterrir.Text = "Atterrir";
+            Atterrir.UseVisualStyleBackColor = true;
+            Atterrir.Click += Atterrir_Click;
+            // 
             // Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
+            Controls.Add(Atterrir);
             Controls.Add(label1);
             Controls.Add(Htello);
             Controls.Add(Descendre);
@@ -207,5 +219,6 @@
         private Button Descendre;
         private Label Htello;
         private Label label1;
+        private Button Atterrir;
     }
 }
