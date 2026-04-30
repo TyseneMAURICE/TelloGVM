@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using TelloLibrary;
 
-namespace TelloConsole
+namespace ProgramTello
 {
-    internal class ProgramTello
+    public class ProgrammeTello
     {
         TelloLibrary.Tello drone;
 
@@ -16,7 +16,7 @@ namespace TelloConsole
         {
             Console.WriteLine("tentative de connection sur : " + ipDrone);
             drone = new TelloLibrary.Tello(ipDrone);
-            
+
             Console.WriteLine("Le drone à : " + drone.Battery() + "% restant");
             Console.ReadLine();
         }

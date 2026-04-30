@@ -1,3 +1,5 @@
+using ProgramTello;
+using TelloConsole;
 namespace TelloGUI
 {
     public partial class Principale : Form
@@ -8,6 +10,8 @@ namespace TelloGUI
         {
             InitializeComponent();
         }
+
+        ProgrammeTello telloConsole = new ProgrammeTello();
 
         private void Principale_Load(object sender, EventArgs e)
         {
