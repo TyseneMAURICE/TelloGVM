@@ -85,11 +85,16 @@ namespace TelloConsole
                         break;
 
                     case "5":
-                        //Console.WriteLine(drone.Battery() + "% de batterie restant");
-                       // if (programTello.checkBatterieFaible())
-                        //{
-                         //   break;
-                        //}
+                        Console.WriteLine(drone.Battery() + "% de batterie restant");
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            if (drone.Land() == Tello.Response.OK)
+                            {
+                                Console.WriteLine("Atterissage OK");
+                            }
+
+                            break;
+                        }
                         break;
 
 
