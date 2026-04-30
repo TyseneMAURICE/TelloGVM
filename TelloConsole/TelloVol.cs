@@ -10,36 +10,35 @@ namespace TelloConsole
     internal class TelloVol
     {
 
-        //TOUT FAUX §
      //---------[ MOUVEMENT ]---------\\
         //Déplacement horizontal
-        public void MouvementAvant(int Distance, TelloLibrary.Tello Drone) {
-        Drone.MoveForward(Distance);
+        public static void MouvementAvant(int distance, Tello drone) {
+        drone.MoveForward(distance);
         }
-        public void MouvementArriere(int Distance,TelloLibrary.Tello Drone) {
-        Drone.MoveBackward(Distance);
+        public static void MouvementArriere(int distance, Tello drone) {
+        drone.MoveBackward(distance);
         }
-        public void MouvementGauche(int Distance, TelloLibrary.Tello Drone) {
-        Drone.MoveLeft(Distance);
+        public static void MouvementGauche(int distance, Tello drone) {
+        drone.MoveLeft(distance);
         }
-        public void MouvementDroite(int Distance, TelloLibrary.Tello Drone) {
-        Drone.MoveRight(Distance);
+        public static void MouvementDroite(int distance, Tello drone) {
+        drone.MoveRight(distance);
         }
 
         //Déplacement vertical
-        public void MouvementHaut(int Distance, TelloLibrary.Tello Drone) {
-        Drone.MoveUp(Distance);
+        public static void MouvementHaut(int distance, Tello drone) {
+        drone.MoveUp(distance);
         }
-        public void MouvementBas(int Distance, TelloLibrary.Tello Drone) {
-        Drone.MoveDown(Distance);
+        public static void MouvementBas(int distance, Tello drone) {
+        drone.MoveDown(distance);
         }
 
         //Rotation
-        public void RotationGauche(int Degres, TelloLibrary.Tello Drone) {
-        Drone.TurnClockwise(Degres);
+        public static void RotationGauche(int degres, Tello drone) {
+        drone.TurnClockwise(degres);
         }
-        public void RotationDroite(int Degres, TelloLibrary.Tello Drone) { 
-        Drone.TurnCounterClockwise(Degres);
+        public static void RotationDroite(int degres, Tello drone) {
+        drone.TurnCounterClockwise(degres);
         }
 
     }
