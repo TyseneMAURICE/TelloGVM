@@ -34,57 +34,126 @@ namespace TelloConsole
                 switch (SaisiClavier1)
                 {
                     case "²":
-                        drone.TakeOff();
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            if (programTello.distaneToGround(drone) == 0)
+                            {
+                                Console.WriteLine("Décolage annulée");
+                            }
+                            else 
+                            {
+                                drone.Land();
+                                Console.WriteLine("Atterissage effectué");
+                            }
+                            break;
+                        }
+
+                        if (drone.TakeOff() == Tello.Response.OK)
+                        {
+                            Console.WriteLine("Décollage effectué");
+                            Console.ReadLine();
+                        }
+
                         break;
 
                     case "&":
-
-                            TelloVol.AugmenterLaDistance(distance);
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
+                        TelloVol.AugmenterLaDistance(distance);
                        
                         break;
 
                     case "é":
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.DiminuerLaDistance(distance);
                         break;
 
                     case "z":
-                       
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.MouvementAvant(distance, drone);
                         break;
                     case "s":
-                      
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.MouvementArriere(distance, drone);
                         break;
 
                     case "q":
-                       
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.MouvementGauche(distance, drone);
                         break;
 
                     case "d":
-                    
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.MouvementDroite(distance, drone);
                         break;
 
                     case "a":
-                     
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.MouvementHaut(distance, drone);
                         break;
 
                     case "e":
-                       
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.MouvementBas(distance, drone);
-
                         break;
 
                     case "8":
-                    
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         TelloVol.RotationGauche(degres, drone);
                         break;
 
                     case "2":
-                 
-                     TelloVol.RotationDroite(degres, drone);
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
+                        TelloVol.RotationDroite(degres, drone);
                      break;
 
                     case "5":
@@ -92,19 +161,25 @@ namespace TelloConsole
                         TelloVol.RotationDroite(degres, drone);
                         TelloVol.MouvementAvant(200,drone);
 
-                        //Console.WriteLine(drone.Battery() + "% de batterie restant");
-                        // if (programTello.checkBatterieFaible())
-                        //{
-                        //   break;
-                        //}
-
                         break;
                     case "7":
                         Console.WriteLine(programTello.flyOfTime(drone) + " secondes");
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         break;
 
                     case "9":
                         Console.WriteLine(programTello.distaneToGround(drone) + " cm");
+                        if (programTello.checkBatterieFaible(drone))
+                        {
+                            drone.Land();
+                            Console.WriteLine("Atterissage effectué");
+                            break;
+                        }
                         break;
 
                 }
