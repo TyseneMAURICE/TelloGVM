@@ -16,11 +16,12 @@ namespace TelloConsole
             int distance = 20;
             int degres = 45;
 
+
             //-----[ Initialisation ]-----\\
             Tello drone = new Tello(ipAddress);
             TelloConsole.TelloVol CommandeDeVol;
             TelloLibrary.MoveAction moveAction;
-            ProgramTello programTello = new ProgramTello();
+            ProgrammeTello programTello = new ProgrammeTello();
 
             //-----[ MENU DE VOL ]-----\\
             Console.WriteLine("Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Tourner à gauche, E = Tourner à droite");
