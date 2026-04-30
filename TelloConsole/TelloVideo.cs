@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TelloLibrary;
 
 namespace TelloConsole
 {
-    internal class TelloVideo
+    public class TelloVideo
     {
-        TelloLibrary.Tello drone;
 
         // démarre le flux vidéo du drone
-        public void fluxVideoOn()
+        public void fluxVideoOn(Tello drone)
         {
             drone.StreamOn();
             Console.WriteLine("Flux vidéo démarré");
@@ -19,7 +19,7 @@ namespace TelloConsole
         }
 
         // arrete le flux vidéo du drone
-        public void fluxVideoOff()
+        public void fluxVideoOff(Tello drone)
         {
             drone.StreamOff();
             Console.WriteLine("Flux vidéo arrêté");

@@ -11,43 +11,45 @@ namespace TelloConsole
         static void Main(string[] args)
         {
             //-----[ VARIABLES ]-----\\
-            String SaisiClavier1 = " ";
+            String SaisiClavier1 = "";
             String ipAddress = "192.168.10.1";
             int distance = 20;
             int degres = 45;
 
             //-----[ Initialisation ]-----\\
             Tello drone = new Tello(ipAddress); //Connection du Tello
-            TelloConsole.TelloVol CommandeDeVol;
-            TelloLibrary.MoveAction moveAction;
             ProgrammeTello programTello = new ProgrammeTello();
 
             //-----[ MENU DE VOL ]-----\\
             
-
-
+            
+           
             while (true)
             {
-                Console.WriteLine("²=démarrer, &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 5=niveau batterie");
+                SaisiClavier1 = "9";
+                Console.WriteLine(drone.Battery() + "% de batterie restant");
+                Console.WriteLine("²=démarrer, 5=Programme de vol 'autre salle' &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 5=niveau batterie");
                 SaisiClavier1 = Console.ReadLine();
+
                 switch (SaisiClavier1)
                 {
                     case "²":
-                     drone.TakeOff();
+                        drone.TakeOff();
                         break;
 
                     case "&":
-                        distance = distance + 10;
+
+                            TelloVol.AugmenterLaDistance(distance);
+                       
                         break;
 
                     case "é":
-                        distance = distance - 10;
+                        TelloVol.DiminuerLaDistance(distance);
                         break;
 
                     case "z":
                        
                         TelloVol.MouvementAvant(distance, drone);
-
                         break;
                     case "s":
                       
@@ -72,6 +74,7 @@ namespace TelloConsole
                     case "e":
                        
                         TelloVol.MouvementBas(distance, drone);
+
                         break;
 
                     case "8":
@@ -81,15 +84,20 @@ namespace TelloConsole
 
                     case "2":
                  
-                        TelloVol.RotationDroite(degres, drone);
-                        break;
+                     TelloVol.RotationDroite(degres, drone);
+                     break;
 
                     case "5":
+                        TelloVol.MouvementAvant(500, drone);
+                        TelloVol.RotationDroite(degres, drone);
+                        TelloVol.MouvementAvant(200,drone);
+
                         //Console.WriteLine(drone.Battery() + "% de batterie restant");
-                       // if (programTello.checkBatterieFaible())
+                        // if (programTello.checkBatterieFaible())
                         //{
-                         //   break;
+                        //   break;
                         //}
+
                         break;
 
 
