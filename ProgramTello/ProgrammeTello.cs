@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TelloLibrary;
+﻿using TelloLibrary;
 
 namespace ProgramTello
 {
@@ -25,6 +20,38 @@ namespace ProgramTello
                 batterieFaible = true;
             }
             return batterieFaible;
+        }
+
+
+        // recupére le temp de vol du drone
+        public int flyOfTime(Tello drone)
+        {
+            int flyTime = drone.State.tof;
+            return flyTime;
+        }
+
+        // recupére la distance du drone par rapport au sol en cm
+        public int distaneToGround(Tello drone)
+        {
+            int distance = drone.State.height;
+            return distance;
+        }
+
+
+        // démarre le flux vidéo du drone
+        public void fluxVideoOn(Tello drone)
+        {
+            if (drone.StreamOn() == Tello.Response.OK) ;
+            Console.WriteLine("Flux vidéo démarré");
+            Console.ReadLine();
+        }
+
+        // arrete le flux vidéo du drone
+        public void fluxVideoOff(Tello drone)
+        {
+            if (drone.StreamOff() == Tello.Response.OK) ;
+            Console.WriteLine("Flux vidéo arrêté");
+            Console.ReadLine();
         }
     }
 }

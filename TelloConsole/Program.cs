@@ -99,9 +99,15 @@ namespace TelloConsole
                         //}
 
                         break;
+                    case "7":
+                        Console.WriteLine(programTello.flyOfTime(drone) + " secondes");
+                        break;
 
+                    case "9":
+                        Console.WriteLine(programTello.distaneToGround(drone) + " cm");
+                        break;
 
-                    }
+                }
 
                 }
             }
