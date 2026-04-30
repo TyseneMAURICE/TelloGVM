@@ -1,5 +1,4 @@
 using ProgramTello;
-using TelloConsole;
 namespace TelloGUI
 {
     public partial class Principale : Form
@@ -11,7 +10,9 @@ namespace TelloGUI
             InitializeComponent();
         }
 
-        ProgrammeTello telloConsole = new ProgrammeTello();
+
+        TelloVol telloV = new TelloVol();
+
 
         private void Principale_Load(object sender, EventArgs e)
         {
@@ -43,6 +44,24 @@ namespace TelloGUI
             drone.TakeOff();
         } //décoller
 
+        private void Monter_Click(object sender, EventArgs e)
+        {
+            drone.MoveUp(20);
+        }
 
+        private void Descendre_Click(object sender, EventArgs e)
+        {
+            drone.MoveDown(20);
+        }
+
+        private void NvBatt_Click(object sender, EventArgs e)
+        {
+            NvBatt.Text = drone.Battery() + " %";
+            if (int.Parse(drone.Battery()) < 10)
+            {
+                MessageBox.Show("Attention, le drone va descendre !", "Atterissage d'urgence", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }  
+        } //à tester
+        
     }
 }

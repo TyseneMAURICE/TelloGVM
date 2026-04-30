@@ -10,7 +10,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ProgramTello\ProgramTello.csproj" />
-    <ProjectReference Include="..\TelloConsole\TelloConsole.csproj" />
     <ProjectReference Include="..\TelloLibrary\TelloLibrary.csproj" />
   </ItemGroup>
 
