@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using TelloLibrary;
 
-namespace TelloConsole
+namespace ProgramTello
 {
-    internal class TelloVol
+    public class TelloVol
     {
 
      //---------[ MOUVEMENT ]---------\\
