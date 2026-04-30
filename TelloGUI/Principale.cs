@@ -2,6 +2,7 @@ namespace TelloGUI
 {
     public partial class Principale : Form
     {
+
         TelloLibrary.Tello drone = new TelloLibrary.Tello("192.168.10.1");
         public Principale()
         {
@@ -36,6 +37,16 @@ namespace TelloGUI
         private void button1_Click(object sender, EventArgs e)
         {
             drone.TakeOff();
+        }
+
+        private void ConnecterTello_Click(object sender, EventArgs e)
+        {
+            //méthode pour connecter le tello fait par florian, pas encore implémenté
+        }
+
+        private void DeconnectTello_Click(object sender, EventArgs e)
+        {
+            //méthode pour déconnecter le tello fait par florian, pas encore implémenté
         }
     }
 }

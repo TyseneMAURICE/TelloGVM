@@ -7,14 +7,12 @@ using TelloLibrary;
 
 namespace TelloConsole
 {
-    internal class ConnectionTello
+    internal class ProgramTello
     {
-
         TelloLibrary.Tello drone;
-        private string ipDrone = "192.168.10.1";
 
         // connecte le Tello et renvoie son pourcentage de batterie
-        public void connectionTello()
+        public void connectionTello(String ipDrone)
         {
             Console.WriteLine("tentative de connection sur : " + ipDrone);
             drone = new TelloLibrary.Tello(ipDrone);
@@ -25,9 +23,10 @@ namespace TelloConsole
 
 
         // fait atterir le drone si la batterie est inférieure à 10%
-        public void batterieFaible()
+        public bool checkBatterieFaible()
         {
             int batterie = int.Parse(drone.Battery());
+            bool batterieFaible = false;
 
             if (batterie < 10)
             {
@@ -35,7 +34,9 @@ namespace TelloConsole
                 Console.WriteLine("atterissage d'urgence en cours...");
                 Console.ReadLine();
                 drone.Land();
+                batterieFaible = true;
             }
+            return batterieFaible;
         }
     }
 }

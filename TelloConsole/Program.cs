@@ -19,6 +19,7 @@ namespace TelloConsole
             Tello drone = new Tello(ipAddress);
             TelloConsole.TelloVol CommandeDeVol;
             TelloLibrary.MoveAction moveAction;
+            ProgramTello programTello = new ProgramTello();
 
             
             
@@ -51,13 +52,77 @@ namespace TelloConsole
 
                     case "e":
                         TelloVol.RotationDroite(degres, drone);
+                    case 1:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
                         break;
-
+                    case 2:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 3:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 4:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 5:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 6:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 7:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 8:
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    case 9:
+                        Console.WriteLine(drone.Battery() + "% de batterie restant");
+                        if (programTello.checkBatterieFaible())
+                        {
+                            break;
+                        }
+                        break;
+                    //case 10:
+                    //    if (programTello.checkBatterieFaible())
+                    //    {
+                    //        break;
+                    //    }
+                    //    programTello.fluxVideoOn();
+                    //    break;
+                    //case 11:
+                    //    if (programTello.checkBatterieFaible())
+                    //    {
+                    //        break;
+                    //    }
+                    //    programTello.fluxVideoOff();
+                    //    break;
                 }
             }
-
         }
-
-
     }
 }

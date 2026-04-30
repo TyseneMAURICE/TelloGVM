@@ -34,6 +34,12 @@
             FlecheGauche = new Button();
             FlecheBas = new Button();
             Décoller = new Button();
+            ConnecterTello = new Button();
+            DeconnectTello = new Button();
+            NvBatterie = new Label();
+            TempsVolTello = new Label();
+            NvBatt = new Label();
+            Tvol = new Label();
             SuspendLayout();
             // 
             // flecheDroite
@@ -86,11 +92,73 @@
             Décoller.UseVisualStyleBackColor = true;
             Décoller.Click += button1_Click;
             // 
+            // ConnecterTello
+            // 
+            ConnecterTello.Location = new Point(277, 411);
+            ConnecterTello.Name = "ConnecterTello";
+            ConnecterTello.Size = new Size(92, 23);
+            ConnecterTello.TabIndex = 5;
+            ConnecterTello.Text = "Connecter";
+            ConnecterTello.UseVisualStyleBackColor = true;
+            ConnecterTello.Click += ConnecterTello_Click;
+            // 
+            // DeconnectTello
+            // 
+            DeconnectTello.Location = new Point(277, 441);
+            DeconnectTello.Name = "DeconnectTello";
+            DeconnectTello.Size = new Size(92, 23);
+            DeconnectTello.TabIndex = 6;
+            DeconnectTello.Text = "Déconnecter";
+            DeconnectTello.UseVisualStyleBackColor = true;
+            DeconnectTello.Click += DeconnectTello_Click;
+            // 
+            // NvBatterie
+            // 
+            NvBatterie.AutoSize = true;
+            NvBatterie.Location = new Point(12, 22);
+            NvBatterie.Name = "NvBatterie";
+            NvBatterie.Size = new Size(109, 15);
+            NvBatterie.TabIndex = 7;
+            NvBatterie.Text = "Niveau de batterie :";
+            // 
+            // TempsVolTello
+            // 
+            TempsVolTello.AutoSize = true;
+            TempsVolTello.Location = new Point(12, 59);
+            TempsVolTello.Name = "TempsVolTello";
+            TempsVolTello.Size = new Size(83, 15);
+            TempsVolTello.TabIndex = 8;
+            TempsVolTello.Text = "Temps de vol :";
+            // 
+            // NvBatt
+            // 
+            NvBatt.AutoSize = true;
+            NvBatt.Location = new Point(139, 22);
+            NvBatt.Name = "NvBatt";
+            NvBatt.Size = new Size(38, 15);
+            NvBatt.TabIndex = 9;
+            NvBatt.Text = "label1";
+            // 
+            // Tvol
+            // 
+            Tvol.AutoSize = true;
+            Tvol.Location = new Point(119, 59);
+            Tvol.Name = "Tvol";
+            Tvol.Size = new Size(38, 15);
+            Tvol.TabIndex = 10;
+            Tvol.Text = "label1";
+            // 
             // Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
+            Controls.Add(Tvol);
+            Controls.Add(NvBatt);
+            Controls.Add(TempsVolTello);
+            Controls.Add(NvBatterie);
+            Controls.Add(DeconnectTello);
+            Controls.Add(ConnecterTello);
             Controls.Add(Décoller);
             Controls.Add(FlecheBas);
             Controls.Add(FlecheGauche);
@@ -98,8 +166,8 @@
             Controls.Add(flecheDroite);
             Name = "Principale";
             Text = "Tello";
-            Load += Principale_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -109,5 +177,11 @@
         private Button FlecheGauche;
         private Button FlecheBas;
         private Button Décoller;
+        private Button ConnecterTello;
+        private Button DeconnectTello;
+        private Label NvBatterie;
+        private Label TempsVolTello;
+        private Label NvBatt;
+        private Label Tvol;
     }
 }
