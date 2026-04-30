@@ -34,8 +34,6 @@
             FlecheGauche = new Button();
             FlecheBas = new Button();
             Décoller = new Button();
-            ConnecterTello = new Button();
-            DeconnectTello = new Button();
             NvBatterie = new Label();
             TempsVolTello = new Label();
             NvBatt = new Label();
@@ -84,33 +82,13 @@
             // 
             // Décoller
             // 
-            Décoller.Location = new Point(139, 411);
+            Décoller.Location = new Point(12, 100);
             Décoller.Name = "Décoller";
             Décoller.Size = new Size(75, 23);
             Décoller.TabIndex = 4;
             Décoller.Text = "Décoller";
             Décoller.UseVisualStyleBackColor = true;
             Décoller.Click += button1_Click;
-            // 
-            // ConnecterTello
-            // 
-            ConnecterTello.Location = new Point(277, 411);
-            ConnecterTello.Name = "ConnecterTello";
-            ConnecterTello.Size = new Size(92, 23);
-            ConnecterTello.TabIndex = 5;
-            ConnecterTello.Text = "Connecter";
-            ConnecterTello.UseVisualStyleBackColor = true;
-            ConnecterTello.Click += ConnecterTello_Click;
-            // 
-            // DeconnectTello
-            // 
-            DeconnectTello.Location = new Point(277, 441);
-            DeconnectTello.Name = "DeconnectTello";
-            DeconnectTello.Size = new Size(92, 23);
-            DeconnectTello.TabIndex = 6;
-            DeconnectTello.Text = "Déconnecter";
-            DeconnectTello.UseVisualStyleBackColor = true;
-            DeconnectTello.Click += DeconnectTello_Click;
             // 
             // NvBatterie
             // 
@@ -157,8 +135,6 @@
             Controls.Add(NvBatt);
             Controls.Add(TempsVolTello);
             Controls.Add(NvBatterie);
-            Controls.Add(DeconnectTello);
-            Controls.Add(ConnecterTello);
             Controls.Add(Décoller);
             Controls.Add(FlecheBas);
             Controls.Add(FlecheGauche);
@@ -177,8 +153,6 @@
         private Button FlecheGauche;
         private Button FlecheBas;
         private Button Décoller;
-        private Button ConnecterTello;
-        private Button DeconnectTello;
         private Label NvBatterie;
         private Label TempsVolTello;
         private Label NvBatt;
