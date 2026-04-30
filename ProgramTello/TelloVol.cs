@@ -39,13 +39,13 @@ namespace ProgramTello
 
         //Déplacement vertical
         public static void MouvementHaut(int distance, Tello drone) {
-            if (drone.MoveRight(distance) == Tello.Response.OK)
+            if (drone.MoveUp(distance) == Tello.Response.OK)
             {
                 Console.WriteLine("/!\\Mouvement vers le haut executé.");
             }
         }
         public static void MouvementBas(int distance, Tello drone) {
-            if (drone.MoveRight(distance) == Tello.Response.OK)
+            if (drone.MoveDown(distance) == Tello.Response.OK)
             {
                 Console.WriteLine("/!\\Mouvement de droite executé.");
             }
@@ -53,13 +53,13 @@ namespace ProgramTello
 
         //Rotation
         public static void RotationGauche(int degres, Tello drone) {
-        if (drone.TurnClockwise(degres) == Tello.Response.OK)
+        if (drone.TurnCounterClockwise(degres) == Tello.Response.OK)
             {
                 Console.WriteLine("/!\\Rotation vers la gauche executé.");
             }
         }
         public static void RotationDroite(int degres, Tello drone) {
-            if (drone.TurnCounterClockwise(degres) == Tello.Response.OK)
+            if (drone.TurnClockwise(degres) == Tello.Response.OK)
             {
                 Console.WriteLine("/!\\Rotation vers la droite executé.");
             }
