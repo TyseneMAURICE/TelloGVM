@@ -38,6 +38,10 @@
             TempsVolTello = new Label();
             NvBatt = new Label();
             Tvol = new Label();
+            Monter = new Button();
+            Descendre = new Button();
+            Htello = new Label();
+            label1 = new Label();
             SuspendLayout();
             // 
             // flecheDroite
@@ -82,7 +86,7 @@
             // 
             // Décoller
             // 
-            Décoller.Location = new Point(12, 100);
+            Décoller.Location = new Point(12, 132);
             Décoller.Name = "Décoller";
             Décoller.Size = new Size(75, 23);
             Décoller.TabIndex = 4;
@@ -113,9 +117,9 @@
             NvBatt.AutoSize = true;
             NvBatt.Location = new Point(139, 22);
             NvBatt.Name = "NvBatt";
-            NvBatt.Size = new Size(38, 15);
+            NvBatt.Size = new Size(0, 15);
             NvBatt.TabIndex = 9;
-            NvBatt.Text = "label1";
+            NvBatt.Click += NvBatt_Click;
             // 
             // Tvol
             // 
@@ -126,11 +130,53 @@
             Tvol.TabIndex = 10;
             Tvol.Text = "label1";
             // 
+            // Monter
+            // 
+            Monter.Location = new Point(12, 161);
+            Monter.Name = "Monter";
+            Monter.Size = new Size(75, 23);
+            Monter.TabIndex = 11;
+            Monter.Text = "Monter";
+            Monter.UseVisualStyleBackColor = true;
+            Monter.Click += Monter_Click;
+            // 
+            // Descendre
+            // 
+            Descendre.Location = new Point(12, 190);
+            Descendre.Name = "Descendre";
+            Descendre.Size = new Size(75, 23);
+            Descendre.TabIndex = 12;
+            Descendre.Text = "Descendre";
+            Descendre.UseVisualStyleBackColor = true;
+            Descendre.Click += Descendre_Click;
+            // 
+            // Htello
+            // 
+            Htello.AutoSize = true;
+            Htello.Location = new Point(12, 88);
+            Htello.Name = "Htello";
+            Htello.Size = new Size(56, 15);
+            Htello.TabIndex = 13;
+            Htello.Text = "Hauteur :";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(83, 88);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 15);
+            label1.TabIndex = 14;
+            label1.Text = "label1";
+            // 
             // Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
+            Controls.Add(label1);
+            Controls.Add(Htello);
+            Controls.Add(Descendre);
+            Controls.Add(Monter);
             Controls.Add(Tvol);
             Controls.Add(NvBatt);
             Controls.Add(TempsVolTello);
@@ -157,5 +203,9 @@
         private Label TempsVolTello;
         private Label NvBatt;
         private Label Tvol;
+        private Button Monter;
+        private Button Descendre;
+        private Label Htello;
+        private Label label1;
     }
 }
