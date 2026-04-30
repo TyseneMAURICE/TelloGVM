@@ -16,121 +16,85 @@ namespace TelloConsole
             int distance = 20;
             int degres = 45;
 
-
             //-----[ Initialisation ]-----\\
-            Tello drone = new Tello(ipAddress);
+            Tello drone = new Tello(ipAddress); //Connection du Tello
             TelloConsole.TelloVol CommandeDeVol;
             TelloLibrary.MoveAction moveAction;
             ProgrammeTello programTello = new ProgrammeTello();
 
             //-----[ MENU DE VOL ]-----\\
-            Console.WriteLine("Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Tourner à gauche, E = Tourner à droite");
-            SaisiClavier1 = Console.ReadLine();
+            
+
+
             while (true)
             {
+                Console.WriteLine("²=démarrer, &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 5=niveau batterie");
+                SaisiClavier1 = Console.ReadLine();
                 switch (SaisiClavier1)
                 {
+                    case "²":
+                     drone.TakeOff();
+                        break;
+
+                    case "&":
+                        distance = distance + 10;
+                        break;
+
+                    case "é":
+                        distance = distance - 10;
+                        break;
+
                     case "z":
+                       
                         TelloVol.MouvementAvant(distance, drone);
 
                         break;
                     case "s":
+                      
                         TelloVol.MouvementArriere(distance, drone);
                         break;
 
                     case "q":
+                       
                         TelloVol.MouvementGauche(distance, drone);
                         break;
 
                     case "d":
+                    
                         TelloVol.MouvementDroite(distance, drone);
                         break;
 
                     case "a":
-                        TelloVol.RotationGauche(degres, drone);
+                     
+                        TelloVol.MouvementHaut(distance, drone);
                         break;
 
                     case "e":
+                       
+                        TelloVol.MouvementBas(distance, drone);
+                        break;
+
+                    case "8":
+                    
+                        TelloVol.RotationGauche(degres, drone);
+                        break;
+
+                    case "2":
+                 
                         TelloVol.RotationDroite(degres, drone);
                         break;
 
-                }
-            }
+                    case "5":
+                        //Console.WriteLine(drone.Battery() + "% de batterie restant");
+                       // if (programTello.checkBatterieFaible())
+                        //{
+                         //   break;
+                        //}
+                        break;
 
-                while (true)
-                {
-                    switch (menu)
-                    {
-                        case 1:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 2:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 3:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 4:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 5:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 6:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 7:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 8:
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                        case 9:
-                            Console.WriteLine(drone.Battery() + "% de batterie restant");
-                            if (programTello.checkBatterieFaible())
-                            {
-                                break;
-                            }
-                            break;
-                            //case 10:
-                            //    if (programTello.checkBatterieFaible())
-                            //    {
-                            //        break;
-                            //    }
-                            //    programTello.fluxVideoOn();
-                            //    break;
-                            //case 11:
-                            //    if (programTello.checkBatterieFaible())
-                            //    {
-                            //        break;
-                            //    }
-                            //    programTello.fluxVideoOff();
-                            //    break;
+
                     }
+
                 }
             }
         }

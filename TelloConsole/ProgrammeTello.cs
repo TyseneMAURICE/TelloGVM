@@ -25,6 +25,7 @@ namespace ProgramTello
         // fait atterir le drone si la batterie est inférieure à 10%
         public bool checkBatterieFaible()
         {
+
             int batterie = int.Parse(drone.Battery());
             bool batterieFaible = false;
 
