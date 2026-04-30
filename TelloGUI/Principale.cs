@@ -41,16 +41,8 @@ namespace TelloGUI
         private void button1_Click(object sender, EventArgs e)
         {
             drone.TakeOff();
-        }
+        } //décoller
 
-        private void ConnecterTello_Click(object sender, EventArgs e)
-        {
-            //méthode pour connecter le tello fait par florian, pas encore implémenté
-        }
 
-        private void DeconnectTello_Click(object sender, EventArgs e)
-        {
-            //méthode pour déconnecter le tello fait par florian, pas encore implémenté
-        }
     }
 }
