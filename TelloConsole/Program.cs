@@ -12,7 +12,7 @@ namespace TelloConsole
             //-----[ VARIABLES ]-----\\
             String SaisiClavier1 = " ";
             String ipAddress = "192.168.10.1";
-            int  distance = 10;
+            int distance = 20;
             int degres = 45;
 
             //-----[ Initialisation ]-----\\
@@ -21,8 +21,6 @@ namespace TelloConsole
             TelloLibrary.MoveAction moveAction;
             ProgramTello programTello = new ProgramTello();
 
-            
-            
             //-----[ MENU DE VOL ]-----\\
             Console.WriteLine("Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Tourner à gauche, E = Tourner à droite");
             SaisiClavier1 = Console.ReadLine();
@@ -52,77 +50,86 @@ namespace TelloConsole
 
                     case "e":
                         TelloVol.RotationDroite(degres, drone);
-                    case 1:
-                        if (programTello.checkBatterieFaible())
-                        {
-                            break;
-                        }
                         break;
-                    case 2:
-                        if (programTello.checkBatterieFaible())
-                        {
+
+                }
+            }
+
+                while (true)
+                {
+                    switch (menu)
+                    {
+                        case 1:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 3:
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 2:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 4:
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 3:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 5:
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 4:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 6:
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 5:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 7:
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 6:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 8:
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 7:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    case 9:
-                        Console.WriteLine(drone.Battery() + "% de batterie restant");
-                        if (programTello.checkBatterieFaible())
-                        {
+                        case 8:
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
                             break;
-                        }
-                        break;
-                    //case 10:
-                    //    if (programTello.checkBatterieFaible())
-                    //    {
-                    //        break;
-                    //    }
-                    //    programTello.fluxVideoOn();
-                    //    break;
-                    //case 11:
-                    //    if (programTello.checkBatterieFaible())
-                    //    {
-                    //        break;
-                    //    }
-                    //    programTello.fluxVideoOff();
-                    //    break;
+                        case 9:
+                            Console.WriteLine(drone.Battery() + "% de batterie restant");
+                            if (programTello.checkBatterieFaible())
+                            {
+                                break;
+                            }
+                            break;
+                            //case 10:
+                            //    if (programTello.checkBatterieFaible())
+                            //    {
+                            //        break;
+                            //    }
+                            //    programTello.fluxVideoOn();
+                            //    break;
+                            //case 11:
+                            //    if (programTello.checkBatterieFaible())
+                            //    {
+                            //        break;
+                            //    }
+                            //    programTello.fluxVideoOff();
+                            //    break;
+                    }
                 }
             }
         }
     }
-}
