@@ -27,7 +27,7 @@ namespace TelloConsole
             while (true)
             {
                 SaisiClavier1 = "9";
-                Console.WriteLine("²=démarrer, 5=Programme de vol 'autre salle' &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 5=niveau batterie");
+                Console.WriteLine("²=démarrer, 5=Programme de vol 'autre salle' &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 0=niveau batterie");
 
                 SaisiClavier1 = Console.ReadLine();
 
@@ -141,6 +141,10 @@ namespace TelloConsole
                         {
                             break;
                         }
+                        break;
+
+                    case "0":
+                        Console.WriteLine(drone.Battery() + "% restant");
                         break;
 
                     case "9":
