@@ -122,7 +122,6 @@
             NvBatt.Name = "NvBatt";
             NvBatt.Size = new Size(0, 15);
             NvBatt.TabIndex = 9;
-            NvBatt.Click += NvBatt_Click;
             // 
             // Tvol
             // 
