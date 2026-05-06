@@ -21,14 +21,14 @@ namespace TelloConsole
             ProgrammeTello programTello = new ProgrammeTello();
 
             //-----[ MENU DE VOL ]-----\\
-            
-            
-           
+
+            Console.WriteLine(drone.Battery() + "% de batterie restant");
+
             while (true)
             {
                 SaisiClavier1 = "9";
-                Console.WriteLine(drone.Battery() + "% de batterie restant");
                 Console.WriteLine("²=démarrer, 5=Programme de vol 'autre salle' &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 5=niveau batterie");
+
                 SaisiClavier1 = Console.ReadLine();
 
                 switch (SaisiClavier1)
