@@ -36,7 +36,7 @@ namespace ProgramTello
         // recupére le temp de vol du drone
         public int flyOfTime(Tello drone)
         {
-            int flyTime = drone.State.tof;
+            int flyTime = drone.State.time;
             return flyTime;
         }
 

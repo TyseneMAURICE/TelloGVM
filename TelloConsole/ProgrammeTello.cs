@@ -35,7 +35,7 @@ namespace ProgramTello
         // recupére le temp de vol du drone
         public int flyOfTime(Tello drone)
         {
-            int flyTime = drone.State.tof;
+            int flyTime = drone.State.time;
             return flyTime;
         }
 
@@ -46,6 +46,10 @@ namespace ProgramTello
             return distance;
         }
 
+
+        //----------------------------//
+        //----------------------------//
+        //----------------------------//
 
         // démarre le flux vidéo du drone
         public void fluxVideoOn(Tello drone)
@@ -58,9 +62,12 @@ namespace ProgramTello
         // arrete le flux vidéo du drone
         public void fluxVideoOff(Tello drone)
         {
-            if (drone.StreamOff() == Tello.Response.OK);
+            if (drone.StreamOff() == Tello.Response.OK) ;
             Console.WriteLine("Flux vidéo arrêté");
             Console.ReadLine();
         }
+
+
+
     }
 }
