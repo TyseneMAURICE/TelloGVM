@@ -12,6 +12,7 @@ namespace TelloGUI
 
 
         TelloVol telloV = new TelloVol();
+        ProgrammeTello programme = new ProgrammeTello();
 
 
         private void Principale_Load(object sender, EventArgs e)
@@ -42,26 +43,33 @@ namespace TelloGUI
         private void button1_Click(object sender, EventArgs e)
         {
             drone.TakeOff();
+            NvBatt.Text = drone.Battery() + " %";
         } //décoller
 
         private void Monter_Click(object sender, EventArgs e)
         {
             drone.MoveUp(20);
+            NvBatt.Text = drone.Battery() + " %";
         }
 
         private void Descendre_Click(object sender, EventArgs e)
         {
             drone.MoveDown(20);
+            NvBatt.Text = drone.Battery() + " %";
         }
 
         private void NvBatt_Click(object sender, EventArgs e)
         {
-            NvBatt.Text = drone.Battery() + " %";
-            if (int.Parse(drone.Battery()) < 10)
+            if (int.Parse(drone.Battery()) < 40)
             {
                 MessageBox.Show("Attention, le drone va descendre !", "Atterissage d'urgence", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }  
+                programme.checkBatterieFaible(drone);
+            }
         } //à tester
-        
+
+        private void Atterrir_Click(object sender, EventArgs e)
+        {
+            drone.Land();
+        }
     }
 }

@@ -14,6 +14,7 @@ namespace ProgramTello
             if ((batterie < 10) && (distaneToGround(drone) != 0))
 
             {
+                batterieFaible = true;
                 Console.WriteLine("Batterie faible : " + drone.Battery() + "% restant");
                 Console.WriteLine("atterissage d'urgence en cours...");
                 Console.ReadLine();
