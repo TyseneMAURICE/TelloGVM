@@ -24,6 +24,7 @@ namespace TelloGUI
         {
             drone.MoveForward(20);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -36,6 +37,7 @@ namespace TelloGUI
         {
             drone.MoveLeft(20);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -48,6 +50,7 @@ namespace TelloGUI
         {
             drone.MoveRight(20);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -60,6 +63,7 @@ namespace TelloGUI
         {
             drone.MoveBackward(20);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -72,12 +76,14 @@ namespace TelloGUI
         {
             drone.TakeOff();
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
         } //décoller
 
         private void Monter_Click(object sender, EventArgs e)
         {
             drone.MoveUp(20);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -90,6 +96,7 @@ namespace TelloGUI
         {
             drone.MoveDown(20);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -101,12 +108,14 @@ namespace TelloGUI
         private void Atterrir_Click(object sender, EventArgs e)
         {
             drone.Land();
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
         }
 
         private void rotationDroite_Click(object sender, EventArgs e)
         {
             drone.TurnClockwise(180);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -119,6 +128,7 @@ namespace TelloGUI
         {
             drone.TurnCounterClockwise(180);
             NvBatt.Text = drone.Battery() + " %";
+            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -126,5 +136,8 @@ namespace TelloGUI
                 Atterrir_Click(sender, e);
             }
         }
+
+        
+       
     }
 }
