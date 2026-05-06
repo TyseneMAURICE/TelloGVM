@@ -10,16 +10,25 @@ namespace ProgramTello
         {
 
             int batterie = int.Parse(drone.Battery());
-            bool batterieFaible = false;
 
-            if (batterie < 10)
+            if ((batterie < 10) && (distaneToGround(drone) != 0))
+
             {
                 Console.WriteLine("Batterie faible : " + drone.Battery() + "% restant");
                 Console.WriteLine("atterissage d'urgence en cours...");
                 Console.ReadLine();
-                batterieFaible = true;
+
+                if (drone.Land() == Tello.Response.OK)
+                {
+                    Console.WriteLine("Atterissage effectué");
+                } else
+                {
+                    Console.WriteLine(" /!\\ problème lors de la tentative d'atterissage /!\\");
+                }
+                return true;
             }
-            return batterieFaible;
+
+            return false;
         }
 
 
