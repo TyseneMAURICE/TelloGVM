@@ -43,6 +43,8 @@
             Htello = new Label();
             label1 = new Label();
             Atterrir = new Button();
+            rotationDroite = new Button();
+            rotationGauche = new Button();
             SuspendLayout();
             // 
             // flecheDroite
@@ -133,7 +135,7 @@
             // 
             // Monter
             // 
-            Monter.Location = new Point(12, 203);
+            Monter.Location = new Point(12, 190);
             Monter.Name = "Monter";
             Monter.Size = new Size(75, 23);
             Monter.TabIndex = 11;
@@ -143,7 +145,7 @@
             // 
             // Descendre
             // 
-            Descendre.Location = new Point(12, 242);
+            Descendre.Location = new Point(12, 219);
             Descendre.Name = "Descendre";
             Descendre.Size = new Size(75, 23);
             Descendre.TabIndex = 12;
@@ -179,11 +181,33 @@
             Atterrir.UseVisualStyleBackColor = true;
             Atterrir.Click += Atterrir_Click;
             // 
+            // rotationDroite
+            // 
+            rotationDroite.Image = (Image)resources.GetObject("rotationDroite.Image");
+            rotationDroite.Location = new Point(819, 332);
+            rotationDroite.Name = "rotationDroite";
+            rotationDroite.Size = new Size(42, 63);
+            rotationDroite.TabIndex = 16;
+            rotationDroite.UseVisualStyleBackColor = true;
+            rotationDroite.Click += rotationDroite_Click;
+            // 
+            // rotationGauche
+            // 
+            rotationGauche.Image = (Image)resources.GetObject("rotationGauche.Image");
+            rotationGauche.Location = new Point(954, 332);
+            rotationGauche.Name = "rotationGauche";
+            rotationGauche.Size = new Size(37, 62);
+            rotationGauche.TabIndex = 17;
+            rotationGauche.UseVisualStyleBackColor = true;
+            rotationGauche.Click += rotationGauche_Click;
+            // 
             // Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
+            Controls.Add(rotationGauche);
+            Controls.Add(rotationDroite);
             Controls.Add(Atterrir);
             Controls.Add(label1);
             Controls.Add(Htello);
@@ -220,5 +244,7 @@
         private Label Htello;
         private Label label1;
         private Button Atterrir;
+        private Button rotationDroite;
+        private Button rotationGauche;
     }
 }

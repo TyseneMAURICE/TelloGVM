@@ -170,4 +170,30 @@
         2xriN7jSelu6cK/5MohnA/FsIJ4NxLOBeDYQzwbi2UA8G78RrCx8dI7wpQAAAABJRU5ErkJggg==
 </value>
   </data>
+  <data name="rotationDroite.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAxCAYAAAC78KvKAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wAAADsABataJCQAAAaZJREFUWEftmD2yRUAQRoVCMqElWIZQKBQK7UBoCUJLEAotwTKEQqFX36ui+rZB
+        D+PdelVzqiYxP31uN+MOZ/kyDr/w1/w/ga7rljAMF8dxPhquFUWxjOPIp5yiLaAKzhvGNE3DpyrRFqiq
+        ahdQ1VzXFWVDW4Azz/MSx/FOgGajrms+beOxAIBElmW74LQhcyqMCADU3Pf9XeC1oSQqjAiUZbkLqGoq
+        1FeFTNP0++jxQGioPXhNAPuB53kfAXAz4n6gvCKAxws1vQoOXhHI83xbNAiC003HuAC/4dq25UM2UCaj
+        AthQ6IJI+xnIjjEBXvejmlNocJRNhViA1j2KosvgkvSD4x4CT/1Z3Vck6QfHPQS62FXdV2i5jtIPRAL0
+        l1ylfmV9bZ8FB9oCphGtaAWsgBWwAl8XoPv6MAy8+xEigTRNN4EkSXj3I0QC+NVvlUG8mhWwAvRRxNnA
+        FGIBfgjFXy3JF5ArxAKqLyHIytGHByliAQAJbERU4mk2tARWcC7A4YRnAyJ93/Php9wSAEfZQNNBb7QC
+        mo073Jul4O5b0pjAXazADx4Fw7jVpyxHAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="rotationGauche.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAxCAYAAAC78KvKAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wAAADsABataJCQAAAatJREFUWEftmC2ShDAQRpFIcEiOwDGQSCQSyQ2QHAHJEZBIjsAxkCORbH1TBZXp
+        CUl3YHZqa3lVMZDQr5PmJ3jrl/Hogd/mbwnM87xWVbXGcbx6nvfScGwYBjrECkug6zptUNrQR4pVAFn7
+        vv8WTNeapqHDrRwKtG1rzDpN03VZFjpMjFYAmdCAaiuK4pLgQCtgmvIwDJ81cRVaARpU1+q6psOcsAqA
+        o1rALfl4POhwESyBDaw7ik89HwSB0/2/IRIAOgnUDG5XF94jWAQ2UIhRFO39yrKkXVhoI6gCpunt+/6l
+        r0thWgWQpQm6HHiASdAKYDrVi5qgNSGth8OrqwKmZQCQSJJk7y+pB5aAbRkArQfuUhwKqMuAaeWgLgVH
+        GhwKgE2C+5rFUqizwIHXS8AtcAvcArfA/xaYpmkPzn1/XCqQZdkukOc5Pa3lUgF1+jEbHD4mwIXfk8Et
+        8FUB7Am24NxbEJwWwCc4/YzHppXLKQF8K9J/CdI/J04CuqzR8CCSBAcigXEcn4Fp1tiUYF/ggkiAZuya
+        tYpIYONs1ipOAtznPAcngSu5BX4AWvDDuA3wozoAAAAASUVORK5CYII=
+</value>
+  </data>
 </root>

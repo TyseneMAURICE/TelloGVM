@@ -23,21 +23,25 @@ namespace TelloGUI
         private void FlecheHaut_Click(object sender, EventArgs e)
         {
             drone.MoveForward(20);
+            NvBatt.Text = drone.Battery() + " %";
         }
 
         private void FlecheGauche_Click(object sender, EventArgs e)
         {
             drone.MoveLeft(20);
+            NvBatt.Text = drone.Battery() + " %";
         }
 
         private void flecheDroite_Click(object sender, EventArgs e)
         {
             drone.MoveRight(20);
+            NvBatt.Text = drone.Battery() + " %";
         }
 
         private void FlecheBas_Click(object sender, EventArgs e)
         {
             drone.MoveBackward(20);
+            NvBatt.Text = drone.Battery() + " %";
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -60,7 +64,7 @@ namespace TelloGUI
 
         private void NvBatt_Click(object sender, EventArgs e)
         {
-            if (int.Parse(drone.Battery()) < 40)
+            if (int.Parse(drone.Battery()) < 50)
             {
                 MessageBox.Show("Attention, le drone va descendre !", "Atterissage d'urgence", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 programme.checkBatterieFaible(drone);
@@ -70,6 +74,18 @@ namespace TelloGUI
         private void Atterrir_Click(object sender, EventArgs e)
         {
             drone.Land();
+        }
+
+        private void rotationDroite_Click(object sender, EventArgs e)
+        {
+            drone.TurnClockwise(180);
+            NvBatt.Text = drone.Battery() + " %";
+        }
+
+        private void rotationGauche_Click(object sender, EventArgs e)
+        {
+            drone.TurnCounterClockwise(180);
+            NvBatt.Text = drone.Battery() + " %";
         }
     }
 }
