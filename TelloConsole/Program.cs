@@ -34,8 +34,7 @@ namespace TelloConsole
             Console.WriteLine("Initialize OpenCV.....");
             //-----[ MENU DE VOL ]-----\\
 
-
-            Console.WriteLine(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
+            programTello.afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
 
             // if (drone.TakeOff() == Tello.Response.OK)
             //{
@@ -46,7 +45,7 @@ namespace TelloConsole
             //TelloBuildFly.nombreDeLigne(cheminFichierPlanDeVol); //Nombre d'instruction -> Pour barre de progression
             //TelloBuildFly.FiltrerFichier(TelloBuildFly.lectureFichier(cheminFichierPlanDeVol), drone); // execution du projet
 
-            while (quitter =! false)
+            while (quitter = !false)
             {
                 quitter2 = true;
                 Console.WriteLine("1-> Planification de vol");
@@ -63,7 +62,7 @@ namespace TelloConsole
                         Console.WriteLine("Ecrire votre choix: ");
 
                         saisiClavier = Console.ReadLine();
-                        switch (saisiClavier) 
+                        switch (saisiClavier)
                         {
                             case "1":
                                 Console.WriteLine("Choisir votre fichier: ");
@@ -81,9 +80,9 @@ namespace TelloConsole
                     case "2":
                         Console.WriteLine("²=démarrer, &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite");
                         Console.WriteLine("3-> Quitter");
-                        while (quitter2 =! false)
+                        while (quitter2 = !false)
                         {
-                            
+
                             saisiClavier = Console.ReadLine();
 
                             switch (saisiClavier)
@@ -92,13 +91,13 @@ namespace TelloConsole
 
                                     if ((programTello.distaneToGround(drone) != 0) && (programTello.checkBatterieFaible(drone)))
                                     {
-                                        Console.WriteLine("Le drone est déjà en vol");
+                                        programTello.afficherErreur("/!\\ Impossible de démarrer le drone, il est déjà en vol /!\\");
                                         break;
                                     }
 
                                     if (drone.TakeOff() == Tello.Response.OK)
                                     {
-                                        Console.WriteLine("Décollage effectué");
+                                        Console.WriteLine(">>>Décollage effectué");
                                         Console.ReadLine();
                                     }
                                     historiqueDeVol[compteur] = "decollage";
@@ -212,27 +211,34 @@ namespace TelloConsole
                                     {
                                         break;
                                     }
-                                    break; //Temp de vol
+                                    break;
+                                case "o":
+                                      telloVideo.fluxVideoOn(drone);
+                                      break;
+                                case "p":
+                                      telloVideo.fluxVideoOff(drone);
+                                      break;
+                                      break; //Temp de vol
                                 case "0":
-                                    Console.WriteLine(drone.Battery() + "% restant");
-                                    break; //Batterie du Tello
+                                      Console.WriteLine(drone.Battery() + "% restant");
+                                      break; //Batterie du Tello
                                 case "9":
                                     Console.WriteLine(programTello.distaneToGround(drone) + " cm");
                                     programTello.checkBatterieFaible(drone);
                                     break; //Distance par rapport au sol
                                 case "o":
-                        telloVideo.fluxVideoOn(drone);
-                        break; //Stream lancé
+                                    telloVideo.fluxVideoOn(drone);
+                                    break; //Stream lancé
                                 case "p":
-                        telloVideo.fluxVideoOff(drone);
-                        break; //Stream stoppé
+                                    telloVideo.fluxVideoOff(drone);
+                                    break; //Stream stoppé
 
                                 case "3":
                                     quitter2 = false;
                                     break; //Quitter vol manuel
                             }
                         }
-                    break;
+                        break;
                     case "3":
                         quitter = false;
                         break;
@@ -240,7 +246,7 @@ namespace TelloConsole
 
                 }
 
-                }
+            }
         }
     }
 }

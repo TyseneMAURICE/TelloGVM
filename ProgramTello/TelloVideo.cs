@@ -15,9 +15,6 @@ namespace ProgramTello
         Task _videoTask;
         VideoCapture capture;
 
-
-        bool isVideoOn = false; // variable pour savoir si le flux vidéo est actif ou non
-
         public void cvVideoInit() 
         {
             capture = new VideoCapture();
@@ -34,7 +31,6 @@ namespace ProgramTello
                 _videoTask.Start();
                 Console.WriteLine("Flux vidéo démarré");
                 Console.ReadLine();
-                isVideoOn = true;
             }
         }
 
@@ -46,7 +42,6 @@ namespace ProgramTello
                 _cancelVideoSource.Cancel();
                 Console.WriteLine("Flux vidéo arrêté");
                 Console.ReadLine();
-                isVideoOn = false;
             }
         }
 
