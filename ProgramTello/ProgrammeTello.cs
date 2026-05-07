@@ -14,17 +14,17 @@ namespace ProgramTello
             if ((batterie < 10) && (distaneToGround(drone) != 0))
 
             {
-                Console.WriteLine(">>>Batterie faible : " + drone.Battery() + "% restant");
-                Console.WriteLine(">>>atterissage d'urgence en cours...");
+                afficherWarning(">>>Batterie faible : " + drone.Battery() + "% restant");
+                afficherWarning(">>>atterissage d'urgence en cours...");
                 Console.ReadLine();
 
                 if (drone.Land() == Tello.Response.OK)
                 {
-                    Console.WriteLine(">>>Atterissage effectué");
+                    afficherInfo(">>>Atterissage effectué");
                 }
                 else
                 {
-                    Console.WriteLine(" /!\\ problème lors de la tentative d'atterissage /!\\");
+                    afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
                 }
                 return true;
             }
@@ -45,6 +45,34 @@ namespace ProgramTello
         {
             int distance = drone.State.height;
             return distance;
+        }
+
+        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
+        //-----------------------------------------------------[ MISE EN FORME AFFICHAGE CONSOLE ]---------------------------------------------------------\\
+        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
+        
+        // mise en forme des erreurs console
+        public void afficherErreur(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Erreur -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des warnings console
+        public void afficherWarning(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Warning -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des infos console
+        public void afficherInfo(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Info -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
         }
     }
 }
