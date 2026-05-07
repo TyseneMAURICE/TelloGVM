@@ -22,8 +22,11 @@ namespace TelloConsole
             //-----[ Initialisation ]-----\\
             Tello drone = new Tello(ipAddress); //Connection du Tello
             ProgrammeTello programTello = new ProgrammeTello();
+            TelloVideo telloVideo = new TelloVideo();
 
             //-----[ MENU DE VOL ]-----\\
+            Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
+            Console.WriteLine("Initialize OpenCV.....");
 
             Console.WriteLine(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
 
@@ -196,8 +199,16 @@ namespace TelloConsole
                     case "3":
                         quitter = false;
                         break;
+                    case "o":
+                        telloVideo.fluxVideoOn(drone);
+                        break;
+                    case "p":
+                        telloVideo.fluxVideoOff(drone);
+                        break;
+
                 }
-            }      
+
+                }*/
         }
     }
 }
