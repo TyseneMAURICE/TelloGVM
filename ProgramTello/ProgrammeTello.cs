@@ -14,13 +14,13 @@ namespace ProgramTello
             if ((batterie < 10) && (distaneToGround(drone) != 0))
 
             {
-                Console.WriteLine("Batterie faible : " + drone.Battery() + "% restant");
-                Console.WriteLine("atterissage d'urgence en cours...");
+                Console.WriteLine(">>>Batterie faible : " + drone.Battery() + "% restant");
+                Console.WriteLine(">>>atterissage d'urgence en cours...");
                 Console.ReadLine();
 
                 if (drone.Land() == Tello.Response.OK)
                 {
-                    Console.WriteLine("Atterissage effectué");
+                    Console.WriteLine(">>>Atterissage effectué");
                 }
                 else
                 {

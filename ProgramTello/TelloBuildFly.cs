@@ -14,10 +14,10 @@ namespace ProgramTello
         public static string[] lectureFichier(string cheminDuFichier)
         {
             if (!File.Exists(cheminDuFichier)){
-                Console.WriteLine("Erreur de fichier, fichier introuvable");
+                Console.WriteLine("/!\\Erreur de fichier, fichier introuvable");
             } //Verifier si le chemin existe
             string[] commandeDeVolUtilisateur = File.ReadAllLines(cheminDuFichier);
-            Console.WriteLine("Fichier trouvé");
+            Console.WriteLine(">>>Fichier trouvé");
             for (int i = 0; i < commandeDeVolUtilisateur.Length; i++)
             {
                 Console.WriteLine(commandeDeVolUtilisateur[i]);
@@ -30,7 +30,7 @@ namespace ProgramTello
         {
             int nombreDeLigne = 0;
             string[] commandeDeVolUtilisateur = File.ReadAllLines(cheminDuFichier);
-            Console.WriteLine("Nombre d'instruction: " + commandeDeVolUtilisateur.Length);
+            Console.WriteLine(">>>Nombre d'instruction: " + commandeDeVolUtilisateur.Length);
             nombreDeLigne = commandeDeVolUtilisateur.Length;
         }
 
