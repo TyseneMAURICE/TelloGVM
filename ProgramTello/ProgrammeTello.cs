@@ -46,22 +46,5 @@ namespace ProgramTello
             int distance = drone.State.height;
             return distance;
         }
-
-
-        // démarre le flux vidéo du drone
-        public void fluxVideoOn(Tello drone)
-        {
-            if (drone.StreamOn() == Tello.Response.OK) ;
-            Console.WriteLine("Flux vidéo démarré");
-            Console.ReadLine();
-        }
-
-        // arrete le flux vidéo du drone
-        public void fluxVideoOff(Tello drone)
-        {
-            if (drone.StreamOff() == Tello.Response.OK) ;
-            Console.WriteLine("Flux vidéo arrêté");
-            Console.ReadLine();
-        }
     }
 }
