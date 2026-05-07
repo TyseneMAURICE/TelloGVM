@@ -23,6 +23,7 @@ namespace TelloConsole
             Tello drone = new Tello(ipAddress); //Connection du Tello
             ProgrammeTello programTello = new ProgrammeTello();
             TelloVideo telloVideo = new TelloVideo();
+            TelloVol telloVol = new TelloVol();
 
             //-----[ MENU DE VOL ]-----\\
             Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
