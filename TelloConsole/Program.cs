@@ -13,6 +13,7 @@ namespace TelloConsole
             //-----[ VARIABLES ]-----\\
             String SaisiClavier1 = "";
             String ipAddress = "192.168.10.1";
+            String cheminFichierPlanDeVol = "C:\\Users\\avidil\\Downloads\\PlanDeVol.txt";
             int distance = 20;
             int degres = 45;
 
@@ -27,11 +28,19 @@ namespace TelloConsole
 
             Console.WriteLine(drone.Battery() + "% de batterie restant");
 
+            if (drone.TakeOff() == Tello.Response.OK)
+            {
+                Console.WriteLine("Décollage effectué");
+            }
+            Console.WriteLine("Decollage reussis");
+            TelloBuildFly.nombreDeLigne(cheminFichierPlanDeVol); //Nombre d'instruction -> Pour barre de progression
+            //TelloBuildFly.FiltrerFichier(TelloBuildFly.lectureFichier(cheminFichierPlanDeVol), drone);
+            /*Console.WriteLine("²=démarrer, 5=Programme de vol 'autre salle' &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 5=niveau batterie");
+
+
             while (true)
             {
                 SaisiClavier1 = "9";
-                Console.WriteLine("²=démarrer, 5=Programme de vol 'autre salle' &= augmenter la distance de 10, é=baisser la distance de 10, Z = Avancer , S = reculer , Q.= gauche, D = droite, A = Monter, E = Descendre, 8=tourner à gauche, 2=tourner à droite, 0=niveau batterie");
-
                 SaisiClavier1 = Console.ReadLine();
 
                 switch (SaisiClavier1)
@@ -163,7 +172,7 @@ namespace TelloConsole
 
                 }
 
-                }
-            }
+                }*/
         }
+    }
     }

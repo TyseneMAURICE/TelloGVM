@@ -128,9 +128,8 @@
             Tvol.AutoSize = true;
             Tvol.Location = new Point(119, 59);
             Tvol.Name = "Tvol";
-            Tvol.Size = new Size(38, 15);
+            Tvol.Size = new Size(0, 15);
             Tvol.TabIndex = 10;
-            Tvol.Text = "label1";
             // 
             // Monter
             // 
