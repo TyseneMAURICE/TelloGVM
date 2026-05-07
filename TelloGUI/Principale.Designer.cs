@@ -41,10 +41,12 @@
             Monter = new Button();
             Descendre = new Button();
             Htello = new Label();
-            label1 = new Label();
+            NvHauteur = new Label();
             Atterrir = new Button();
             rotationDroite = new Button();
             rotationGauche = new Button();
+            recupVideo = new Button();
+            fluxVideo = new CheckBox();
             SuspendLayout();
             // 
             // flecheDroite
@@ -89,7 +91,7 @@
             // 
             // Décoller
             // 
-            Décoller.Location = new Point(12, 132);
+            Décoller.Location = new Point(12, 118);
             Décoller.Name = "Décoller";
             Décoller.Size = new Size(75, 23);
             Décoller.TabIndex = 4;
@@ -133,7 +135,7 @@
             // 
             // Monter
             // 
-            Monter.Location = new Point(12, 190);
+            Monter.Location = new Point(12, 176);
             Monter.Name = "Monter";
             Monter.Size = new Size(75, 23);
             Monter.TabIndex = 11;
@@ -143,7 +145,7 @@
             // 
             // Descendre
             // 
-            Descendre.Location = new Point(12, 219);
+            Descendre.Location = new Point(12, 205);
             Descendre.Name = "Descendre";
             Descendre.Size = new Size(75, 23);
             Descendre.TabIndex = 12;
@@ -160,18 +162,17 @@
             Htello.TabIndex = 13;
             Htello.Text = "Hauteur :";
             // 
-            // label1
+            // NvHauteur
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(83, 88);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 15);
-            label1.TabIndex = 14;
-            label1.Text = "label1";
+            NvHauteur.AutoSize = true;
+            NvHauteur.Location = new Point(83, 88);
+            NvHauteur.Name = "NvHauteur";
+            NvHauteur.Size = new Size(0, 15);
+            NvHauteur.TabIndex = 14;
             // 
             // Atterrir
             // 
-            Atterrir.Location = new Point(12, 161);
+            Atterrir.Location = new Point(12, 147);
             Atterrir.Name = "Atterrir";
             Atterrir.Size = new Size(75, 23);
             Atterrir.TabIndex = 15;
@@ -199,15 +200,38 @@
             rotationGauche.UseVisualStyleBackColor = true;
             rotationGauche.Click += rotationGauche_Click;
             // 
+            // recupVideo
+            // 
+            recupVideo.Location = new Point(12, 275);
+            recupVideo.Name = "recupVideo";
+            recupVideo.Size = new Size(131, 23);
+            recupVideo.TabIndex = 20;
+            recupVideo.Text = "Regarder la Video";
+            recupVideo.UseVisualStyleBackColor = true;
+            recupVideo.Click += recupVideo_Click;
+            // 
+            // fluxVideo
+            // 
+            fluxVideo.AutoSize = true;
+            fluxVideo.Location = new Point(12, 250);
+            fluxVideo.Name = "fluxVideo";
+            fluxVideo.Size = new Size(167, 19);
+            fluxVideo.TabIndex = 21;
+            fluxVideo.Text = "Enregistrer/Arrêter la vidéo";
+            fluxVideo.UseVisualStyleBackColor = true;
+            fluxVideo.CheckedChanged += fluxVideo_CheckedChanged;
+            // 
             // Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
+            Controls.Add(fluxVideo);
+            Controls.Add(recupVideo);
             Controls.Add(rotationGauche);
             Controls.Add(rotationDroite);
             Controls.Add(Atterrir);
-            Controls.Add(label1);
+            Controls.Add(NvHauteur);
             Controls.Add(Htello);
             Controls.Add(Descendre);
             Controls.Add(Monter);
@@ -240,9 +264,11 @@
         private Button Monter;
         private Button Descendre;
         private Label Htello;
-        private Label label1;
+        private Label NvHauteur;
         private Button Atterrir;
         private Button rotationDroite;
         private Button rotationGauche;
+        private Button recupVideo;
+        private CheckBox fluxVideo;
     }
 }
