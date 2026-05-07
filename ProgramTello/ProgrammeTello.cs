@@ -5,7 +5,8 @@ namespace ProgramTello
     public class ProgrammeTello
     {
 
-        // fait atterir le drone si la batterie est inférieure à 10%
+
+        //---------[ Protocole ]---------\\
         public bool checkBatterieFaible(Tello drone)
         {
 
@@ -30,21 +31,33 @@ namespace ProgramTello
             }
 
             return false;
-        }
+        } // fait atterir le drone si la batterie est inférieure à 10%
+        public void rembobiner(string[] CommandeUtilisateur)
+        {
+        } //Reviens au point de départ du Tello
 
+        //---------[ Historique ]---------\\
+        public void ecrireHistoriqueVol(String operationDuTello) 
+        {
+        } //Ecriture de l'historique du vol
+        public void lectureHistoriqueVol(String[] historiqueDeVol) 
+        {
+        } //Lecture de l'historique du vol
 
-        // recupére le temp de vol du drone
+        //---------[ Stats ]---------\\
         public int flyOfTime(Tello drone)
         {
             int flyTime = drone.State.time;
             return flyTime;
-        }
-
-        // recupére la distance du drone par rapport au sol en cm
+        }   // recupére le temp de vol du drone
         public int distaneToGround(Tello drone)
         {
             int distance = drone.State.height;
             return distance;
-        }
+        } // recupére la distance du drone par rapport au sol en cm
+
+        //---------[ Erreurs/Message ]---------\\
+
+
     }
 }
