@@ -24,12 +24,12 @@ namespace TelloConsole
 
             bool quitter = true;
             bool quitter2 = true;
-           
+
             //-----[ Initialisation ]-----\\
             Tello drone = new Tello(ipAddress); //Connection du Tello
-            ProgrammeTello programTello = new ProgrammeTello(drone);
-            TelloVideo telloVideo = new TelloVideo(drone);
-            TelloVol telloVol = new TelloVol(drone);
+            Protocole programTello = new Protocole();
+            TelloVideo telloVideo = new TelloVideo();
+            mouvementDuDrone mouvementDuDrone = new mouvementDuDrone( drone );
 
             Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
             Console.WriteLine("Initialize OpenCV.....");
@@ -116,8 +116,7 @@ namespace TelloConsole
                                     if (drone.TakeOff() == Tello.Response.OK)
                                     {
                                         Console.WriteLine(">>>Décollage effectué");
-                                        Console.ReadLine();
-                                    }
+                                        Console.ReadLine();}
                                     break; //démarrer
 
                                 case "&":
@@ -137,7 +136,7 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    distance = telloVol.AugmenterLaDistance(distance);
+                                    distance = mouvementDuDrone.AugmenterLaDistance(distance);
 
                                     break; //Augmenter la distance
                                 case "é":
@@ -157,7 +156,7 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    distance = telloVol.DiminuerLaDistance(distance);
+                                    distance = mouvementDuDrone.DiminuerLaDistance(distance);
 
                                     break; //Diminuer la distance
                                 case "z":
@@ -177,7 +176,7 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.MouvementAvant(distance);
+                                    mouvementDuDrone.MouvementAvant(distance);
 
                                     break; //Avancer
                                 case "s":
@@ -197,7 +196,8 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.MouvementArriere(distance);
+                                    mouvementDuDrone.MouvementArriere(distance);
+
 
                                     break; //Reculer
                                 case "q":
@@ -217,7 +217,8 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.MouvementGauche(distance);
+                                    mouvementDuDrone.MouvementGauche(distance);
+ 
 
                                     break; //Aller à gauche
                                 case "d":
@@ -237,7 +238,7 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.MouvementDroite(distance);
+                                    mouvementDuDrone.MouvementDroite(distance);
 
                                     break; //Aller à droite
                                 case "a":
@@ -257,7 +258,8 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.MouvementHaut(distance);
+                                    mouvementDuDrone.MouvementHaut(distance);
+
 
                                     break; //Monter
                                 case "e":
@@ -277,7 +279,8 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.MouvementBas(distance);
+                                    mouvementDuDrone.MouvementBas(distance);
+
 
                                     break; //Descendre
                                 case "8":
@@ -297,7 +300,8 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.RotationGauche(degres);
+                                    mouvementDuDrone.RotationGauche(degres);
+
 
                                     break; //Tourner à gauche
                                 case "2":
@@ -317,7 +321,7 @@ namespace TelloConsole
                                         }
                                         break;
                                     }
-                                    telloVol.RotationDroite(degres);
+                                    mouvementDuDrone.RotationDroite(degres);
 
                                     break; //Tourner à droite
 

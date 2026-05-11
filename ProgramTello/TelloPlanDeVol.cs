@@ -35,7 +35,7 @@ namespace ProgramTello
             nombreDeLigne = commandeDeVolUtilisateur.Length;
         }
 
-        public void FiltrerFichier(string[] commandeDeVolUtilisateur, Tello drone)
+        public void FiltrerFichier(string[] commandeDeVolUtilisateur)
         {
             //-----[ Variables ]-----\\
             string[] commandeDeVol;
@@ -64,10 +64,10 @@ namespace ProgramTello
                     mouvement = commandeDeVol[2];
                     distance = commandeDeVol[3];
                     repetition = commandeDeVol[2];
-                 TraductionCommandeDeVol(mouvement, distance, repetition, drone);
+                 TraductionCommandeDeVol(mouvement, distance, repetition);
                 } 
                 else {
-                    TraductionCommandeDeVol(mouvement, distance, repetition, drone);
+                    TraductionCommandeDeVol(mouvement, distance, repetition);
                 }//Vérifie si il y a une répétition
 
 
@@ -134,7 +134,7 @@ namespace ProgramTello
                     case "tournerAgauche":
                         telloVol.RotationGauche(degres);
                         break;
-                } //Traduction des commandes de vol
+                } 
             } //Traduction de la commande de vol
         }
     }

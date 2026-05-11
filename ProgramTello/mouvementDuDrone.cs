@@ -8,17 +8,16 @@ using ProgramTello;
 
 namespace ProgramTello
 {
-    public class TelloVol
+    public class mouvementDuDrone
     {
         private Tello _drone;
 
-        public TelloVol(Tello drone)
-        {
+        public mouvementDuDrone(Tello drone ) 
+        { 
             _drone = drone;
-        }
+        } //Constructeur
 
-
-        //---------[ MOUVEMENT ]---------\\
+     //---------[ MOUVEMENT ]---------\\
         //Déplacement horizontal
         public void MouvementAvant(int distance) {
             if (_drone.MoveForward(distance) == Tello.Response.OK)

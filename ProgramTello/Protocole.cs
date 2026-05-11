@@ -3,7 +3,7 @@ using TelloLibrary;
 
 namespace ProgramTello
 {
-    public class ProgrammeTello
+    public class Protocole
     {
 
         private Tello _drone;
