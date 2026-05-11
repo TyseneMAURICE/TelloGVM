@@ -76,13 +76,14 @@ namespace ProgramTello
 
         public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, string s_repetition, Tello drone)
         {
+            mouvementDuDrone telloVol = new mouvementDuDrone(drone);
+
             int MAXIMUM_DISTANCE = 500; //En Cm
             int MINIMUM_DISTANCE = 20; //En Cm
 
             int distance = int.Parse(distance_degres); ;
             int degres = int.Parse(distance_degres); ;
             int repetition = int.Parse(s_repetition);
-            TelloVol telloVol = new TelloVol(drone);
 
             if ((distance < MINIMUM_DISTANCE) || (distance > MAXIMUM_DISTANCE))
             {
