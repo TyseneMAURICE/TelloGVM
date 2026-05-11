@@ -11,8 +11,8 @@ namespace TelloGUI
         }
 
 
-        TelloVol telloV = new TelloVol();
-        ProgrammeTello programme = new ProgrammeTello();
+        mouvementDuDrone telloV = new TelloVol();
+        Protocole programme = new Protocole();
         TelloVideo telloVideo = new TelloVideo();
 
 

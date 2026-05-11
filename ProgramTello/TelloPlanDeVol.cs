@@ -35,7 +35,7 @@ namespace ProgramTello
             nombreDeLigne = commandeDeVolUtilisateur.Length;
         }
 
-        public void FiltrerFichier(string[] commandeDeVolUtilisateur, Tello drone)
+        public void FiltrerFichier(string[] commandeDeVolUtilisateur)
         {
             //-----[ Variables ]-----\\
             string[] commandeDeVol;
@@ -64,18 +64,23 @@ namespace ProgramTello
                     mouvement = commandeDeVol[2];
                     distance = commandeDeVol[3];
                     repetition = commandeDeVol[2];
-                 TraductionCommandeDeVol(mouvement, distance, repetition, drone);
+                 TraductionCommandeDeVol(mouvement, distance, repetition);
                 } 
                 else {
-                    TraductionCommandeDeVol(mouvement, distance, repetition, drone);
+                    TraductionCommandeDeVol(mouvement, distance, repetition);
                 }//Vérifie si il y a une répétition
 
 
             }
         }
 
-        public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, string s_repetition, Tello drone)
+        public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, string s_repetition)
         {
+
+            String ipAddress = "192.168.10.1";
+            Tello drone = new Tello(ipAddress); //Connection du Tello
+            mouvementDuDrone mouvementDuDrone = new mouvementDuDrone(drone);
+
             int MAXIMUM_DISTANCE = 500; //En Cm
             int MINIMUM_DISTANCE = 20; //En Cm
 
@@ -105,35 +110,35 @@ namespace ProgramTello
                 switch (commandeDeVol)
                 {
                     case "avancer":
-                        TelloVol.MouvementAvant(distance, drone);
+                        mouvementDuDrone.MouvementAvant(distance);
                         break;
 
                     case "reculer":
-                        TelloVol.MouvementArriere(distance, drone);
+                        mouvementDuDrone.MouvementArriere(distance);
                         break;
 
                     case "droite":
-                        TelloVol.MouvementDroite(distance, drone);
+                        mouvementDuDrone.MouvementDroite(distance);
                         break;
 
                     case "gauche":
-                        TelloVol.MouvementGauche(distance, drone);
+                        mouvementDuDrone.MouvementGauche(distance);
                         break;
 
                     case "monter":
-                        TelloVol.MouvementHaut(distance, drone);
+                        mouvementDuDrone.MouvementHaut(distance);
                         break;
 
                     case "descendre":
-                        TelloVol.MouvementBas(distance, drone);
+                        mouvementDuDrone.MouvementBas(distance);
                         break;
                     case "tourner":
-                        TelloVol.RotationDroite(degres, drone);
+                        mouvementDuDrone.RotationDroite(degres);
                         break;
                     case "tournerAgauche":
-                        TelloVol.RotationGauche(degres, drone);
+                        mouvementDuDrone.RotationGauche(degres);
                         break;
-                } //Traduction des commandes de vol
+                } 
             } //Traduction de la commande de vol
         }
     }
