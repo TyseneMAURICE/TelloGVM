@@ -64,7 +64,7 @@ namespace ProgramTello
         public void afficherErreur(String text)
         {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Erreur -- " + text);
+            Console.WriteLine("Erreur --  " + text);
             Console.ForegroundColor = ConsoleColor.White;
         }
 

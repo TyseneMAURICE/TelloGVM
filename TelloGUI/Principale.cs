@@ -191,6 +191,7 @@ namespace TelloGUI
             videoCapture.Filter = "Fichiers vidéo (*.avi;*.mp4)|*.avi;*.mp4|Tous les fichiers (*.*)|*.*";
             videoCapture.Multiselect = false;
             videoCapture.CheckFileExists = true;
+            videoCapture.InitialDirectory = "C:\\Users\\tmaurice\\source\\repos\\TelloTest\\TelloGUI\\bin\\Debug\\net8.0-windows";
             videoCapture.ShowDialog();
         }
 
