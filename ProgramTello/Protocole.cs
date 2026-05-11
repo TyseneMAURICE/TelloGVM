@@ -7,7 +7,7 @@ namespace ProgramTello
 
         private Tello _drone;
 
-        public ProgrammeTello(Tello drone)
+        public Protocole(Tello drone)
         {
             _drone = drone;
         }
@@ -22,18 +22,18 @@ namespace ProgramTello
             if ((batterie < 10) && (distaneToGround() != 0))
 
             {
-                afficherWarning(">>>Batterie faible : " + _drone.Battery() + "% restant");
-                afficherWarning(">>>atterissage d'urgence en cours...");
-                Console.ReadLine();
+                //afficherWarning(">>>Batterie faible : " + _drone.Battery() + "% restant");
+                //afficherWarning(">>>atterissage d'urgence en cours...");
+                //Console.ReadLine();
 
-                if (_drone.Land() == Tello.Response.OK)
-                {
-                    afficherInfo(">>>Atterissage effectué");
-                }
-                else
-                {
-                    afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                }
+                //if (_drone.Land() == Tello.Response.OK)
+                //{
+                //    afficherInfo(">>>Atterissage effectué");
+                //}
+                //else
+                //{
+                //    afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
+                //}
                 return true;
             }
 

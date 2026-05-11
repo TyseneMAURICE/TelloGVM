@@ -22,29 +22,23 @@ namespace ProgramTello
         public void MouvementAvant(int distance) {
             if (_drone.MoveForward(distance) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Mouvement avant executé.");
             }
         }
         public void MouvementArriere(int distance) {
             if (_drone.MoveBackward(distance) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Mouvement arrière executé.");
             }
         }
         public void MouvementGauche(int distance) {
             if (_drone.MoveLeft(distance) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Mouvement de gauche executé.");
+
             }
         }
         public void MouvementDroite(int distance) {
             if (_drone.MoveRight(distance) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Mouvement de droite executé.");
+
             }
         }
 
@@ -52,15 +46,13 @@ namespace ProgramTello
         public void MouvementHaut(int distance) {
             if (_drone.MoveUp(distance) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Mouvement vers le haut executé.");
+
             }
         }
         public void MouvementBas(int distance) {
             if (_drone.MoveDown(distance) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Mouvement de droite executé.");
+
             }
         }
 
@@ -68,34 +60,30 @@ namespace ProgramTello
         public void RotationGauche(int degres) {
         if (_drone.TurnCounterClockwise(degres) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Rotation vers la gauche executé.");
+        
             }
         }
         public void RotationDroite(int degres) {
             if (_drone.TurnClockwise(degres) == Tello.Response.OK)
             {
-                ProgrammeTello programmeTello = new ProgrammeTello();
-                programmeTello.afficherInfo(">>>Rotation vers la droite executé.");
+
             }
         }
 
         //Distance
         public int AugmenterLaDistance(int distance)
         {
-            ProgrammeTello programmeTello = new ProgrammeTello();
-            programmeTello.afficherInfo(">>>Distance augmenté.");
+
             distance = distance + 10;
-            programmeTello.afficherInfo(">>>Distance = " + distance);
+
             return (distance);
         }
 
         public int DiminuerLaDistance(int distance)
         {
-            ProgrammeTello programmeTello = new ProgrammeTello();
-            programmeTello.afficherInfo(">>>Distance diminué.");
+
             distance = distance - 10;
-            programmeTello.afficherInfo(">>>Distance = " + distance);
+
             return (distance);
         }
 
