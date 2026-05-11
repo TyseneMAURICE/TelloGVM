@@ -10,31 +10,39 @@ namespace ProgramTello
 {
     public class TelloVol
     {
+        private Tello _drone;
+
+        public TelloVol(Tello drone)
+        {
+            _drone = drone;
+        }
+
+
         //---------[ MOUVEMENT ]---------\\
         //Déplacement horizontal
-        public void MouvementAvant(int distance, Tello drone) {
-            if (drone.MoveForward(distance) == Tello.Response.OK)
+        public void MouvementAvant(int distance) {
+            if (_drone.MoveForward(distance) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Mouvement avant executé.");
             }
         }
-        public void MouvementArriere(int distance, Tello drone) {
-            if (drone.MoveBackward(distance) == Tello.Response.OK)
+        public void MouvementArriere(int distance) {
+            if (_drone.MoveBackward(distance) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Mouvement arrière executé.");
             }
         }
-        public void MouvementGauche(int distance, Tello drone) {
-            if (drone.MoveLeft(distance) == Tello.Response.OK)
+        public void MouvementGauche(int distance) {
+            if (_drone.MoveLeft(distance) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Mouvement de gauche executé.");
             }
         }
-        public void MouvementDroite(int distance, Tello drone) {
-            if (drone.MoveRight(distance) == Tello.Response.OK)
+        public void MouvementDroite(int distance) {
+            if (_drone.MoveRight(distance) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Mouvement de droite executé.");
@@ -42,15 +50,15 @@ namespace ProgramTello
         }
 
         //Déplacement vertical
-        public void MouvementHaut(int distance, Tello drone) {
-            if (drone.MoveUp(distance) == Tello.Response.OK)
+        public void MouvementHaut(int distance) {
+            if (_drone.MoveUp(distance) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Mouvement vers le haut executé.");
             }
         }
-        public void MouvementBas(int distance, Tello drone) {
-            if (drone.MoveDown(distance) == Tello.Response.OK)
+        public void MouvementBas(int distance) {
+            if (_drone.MoveDown(distance) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Mouvement de droite executé.");
@@ -58,15 +66,15 @@ namespace ProgramTello
         }
 
         //Rotation
-        public void RotationGauche(int degres, Tello drone) {
-        if (drone.TurnCounterClockwise(degres) == Tello.Response.OK)
+        public void RotationGauche(int degres) {
+        if (_drone.TurnCounterClockwise(degres) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Rotation vers la gauche executé.");
             }
         }
-        public void RotationDroite(int degres, Tello drone) {
-            if (drone.TurnClockwise(degres) == Tello.Response.OK)
+        public void RotationDroite(int degres) {
+            if (_drone.TurnClockwise(degres) == Tello.Response.OK)
             {
                 ProgrammeTello programmeTello = new ProgrammeTello();
                 programmeTello.afficherInfo(">>>Rotation vers la droite executé.");

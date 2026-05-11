@@ -27,15 +27,15 @@ namespace TelloConsole
            
             //-----[ Initialisation ]-----\\
             Tello drone = new Tello(ipAddress); //Connection du Tello
-            ProgrammeTello programTello = new ProgrammeTello();
-            TelloVideo telloVideo = new TelloVideo();
-            TelloVol telloVol = new TelloVol();
+            ProgrammeTello programTello = new ProgrammeTello(drone);
+            TelloVideo telloVideo = new TelloVideo(drone);
+            TelloVol telloVol = new TelloVol(drone);
 
             Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
             Console.WriteLine("Initialize OpenCV.....");
             //-----[ MENU DE VOL ]-----\\
 
-            programTello.afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
+            afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
 
             // if (drone.TakeOff() == Tello.Response.OK)
             //{
@@ -90,9 +90,9 @@ namespace TelloConsole
                             {
                                 case "²":
 
-                                    if ((programTello.distaneToGround(drone) != 0) && (programTello.checkBatterieFaible(drone)))
+                                    if ((programTello.distaneToGround() != 0) && (programTello.checkBatterieFaible()))
                                     {
-                                        programTello.afficherErreur("/!\\ Impossible de démarrer le drone, il est déjà en vol /!\\");
+                                        afficherErreur("/!\\ Impossible de démarrer le drone, il est déjà en vol /!\\");
                                         break;
                                     }
 
@@ -101,138 +101,125 @@ namespace TelloConsole
                                         Console.WriteLine(">>>Décollage effectué");
                                         Console.ReadLine();
                                     }
-                                    historiqueDeVol[compteur] = "decollage";
-                                    compteur++;
-
                                     break; //démarrer
 
                                 case "&":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    distance = TelloVol.AugmenterLaDistance(distance);
-                                    historiqueDeVol[compteur] = " " + distance;
-                                    compteur++;
+                                    distance = telloVol.AugmenterLaDistance(distance);
 
                                     break; //Augmenter la distance
                                 case "é":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    distance = TelloVol.DiminuerLaDistance(distance);
-                                    historiqueDeVol[compteur] = " " + distance;
-                                    compteur++;
+                                    distance = telloVol.DiminuerLaDistance(distance);
+
                                     break; //Diminuer la distance
                                 case "z":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.MouvementAvant(distance, drone);
-                                    historiqueDeVol[compteur] = "avancer";
-                                    compteur++;
+                                    telloVol.MouvementAvant(distance);
 
                                     break; //Avancer
                                 case "s":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.MouvementArriere(distance, drone);
-                                    historiqueDeVol[compteur] = "reculer";
-                                    compteur++;
+                                    telloVol.MouvementArriere(distance);
 
                                     break; //Reculer
                                 case "q":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.MouvementGauche(distance, drone);
-                                    historiqueDeVol[compteur] = "gauche";
-                                    compteur++;
+                                    telloVol.MouvementGauche(distance);
 
                                     break; //Aller à gauche
                                 case "d":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.MouvementDroite(distance, drone);
-                                    historiqueDeVol[compteur] = "droite";
-                                    compteur++;
+                                    telloVol.MouvementDroite(distance);
 
                                     break; //Aller à droite
                                 case "a":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.MouvementHaut(distance, drone);
-                                    historiqueDeVol[compteur] = "monter";
-                                    compteur++;
+                                    telloVol.MouvementHaut(distance);
 
                                     break; //Monter
                                 case "e":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.MouvementBas(distance, drone);
-                                    historiqueDeVol[compteur] = "descendre";
-                                    compteur++;
+                                    telloVol.MouvementBas(distance);
 
                                     break; //Descendre
                                 case "8":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.RotationGauche(degres, drone);
-                                    historiqueDeVol[compteur] = "TournerG";
-                                    compteur++;
+                                    telloVol.RotationGauche(degres);
 
                                     break; //Tourner à gauche
                                 case "2":
-                                    if (programTello.checkBatterieFaible(drone))
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
-                                    TelloVol.RotationDroite(degres, drone);
-                                    historiqueDeVol[compteur] = "Tourner";
-                                    compteur++;
+                                    telloVol.RotationDroite(degres);
 
                                     break; //Tourner à droite
 
                                 case "7":
-                                    Console.WriteLine(programTello.flyOfTime(drone) + " secondes");
-                                    if (programTello.checkBatterieFaible(drone))
+                                    Console.WriteLine(programTello.flyOfTime() + " secondes");
+                                    if (programTello.checkBatterieFaible())
                                     {
                                         break;
                                     }
                                     break;
-                                case "o":
-                                      telloVideo.fluxVideoOn(drone);
-                                      break;
-                                case "p":
-                                      telloVideo.fluxVideoOff(drone);
-                                      break;
-                                      break; //Temp de vol
                                 case "0":
                                       Console.WriteLine(drone.Battery() + "% restant");
                                       break; //Batterie du Tello
                                 case "9":
-                                    Console.WriteLine(programTello.distaneToGround(drone) + " cm");
-                                    programTello.checkBatterieFaible(drone);
+                                    Console.WriteLine(programTello.distaneToGround() + " cm");
+                                    programTello.checkBatterieFaible();
                                     break; //Distance par rapport au sol
                                 case "o":
-                                    telloVideo.fluxVideoOn(drone);
-                                    break; //Stream lancé
+                                    if (telloVideo.fluxVideoOn())
+                                    {
+                                        afficherInfo("Flux vidéo démarré");
+                                        Console.ReadLine();
+                                    }
+                                    else
+                                    {
+                                        afficherErreur("/!\\ Impossible de démarrer le flux vidéo /!\\");
+                                    }
+                                        break; //Stream lancé
                                 case "p":
-                                    telloVideo.fluxVideoOff(drone);
-                                    break; //Stream stoppé
+                                    if (telloVideo.fluxVideoOff())
+                                    {
+                                        afficherInfo("Flux vidéo arrêté");
+                                        Console.ReadLine();
+                                    }
+                                    else
+                                    {
+                                        afficherErreur("/!\\ Impossible d'arrêter le flux vidéo /!\\");
+                                    }
+                                        break; //Stream stoppé
 
                                 case "3":
                                     quitter2 = false;
@@ -248,6 +235,35 @@ namespace TelloConsole
                 }
 
             }
+        }
+
+
+        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
+        //-----------------------------------------------------[ MISE EN FORME AFFICHAGE CONSOLE ]---------------------------------------------------------\\
+        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
+
+        // mise en forme des erreurs console
+        public static void afficherErreur(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Erreur --  " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des warnings console
+        public static void afficherWarning(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Warning -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des infos console
+        public static void afficherInfo(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Info -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
         }
     }
 }
