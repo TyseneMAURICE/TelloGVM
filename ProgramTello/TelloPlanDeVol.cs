@@ -74,12 +74,9 @@ namespace ProgramTello
             }
         }
 
-        public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, string s_repetition)
+        public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, string s_repetition, Tello drone)
         {
-
-            String ipAddress = "192.168.10.1";
-            Tello drone = new Tello(ipAddress); //Connection du Tello
-            mouvementDuDrone mouvementDuDrone = new mouvementDuDrone(drone);
+            mouvementDuDrone telloVol = new mouvementDuDrone(drone);
 
             int MAXIMUM_DISTANCE = 500; //En Cm
             int MINIMUM_DISTANCE = 20; //En Cm
@@ -110,33 +107,33 @@ namespace ProgramTello
                 switch (commandeDeVol)
                 {
                     case "avancer":
-                        mouvementDuDrone.MouvementAvant(distance);
+                        telloVol.MouvementAvant(distance);
                         break;
 
                     case "reculer":
-                        mouvementDuDrone.MouvementArriere(distance);
+                        telloVol.MouvementArriere(distance);
                         break;
 
                     case "droite":
-                        mouvementDuDrone.MouvementDroite(distance);
+                        telloVol.MouvementDroite(distance);
                         break;
 
                     case "gauche":
-                        mouvementDuDrone.MouvementGauche(distance);
+                        telloVol.MouvementGauche(distance);
                         break;
 
                     case "monter":
-                        mouvementDuDrone.MouvementHaut(distance);
+                        telloVol.MouvementHaut(distance);
                         break;
 
                     case "descendre":
-                        mouvementDuDrone.MouvementBas(distance);
+                        telloVol.MouvementBas(distance);
                         break;
                     case "tourner":
-                        mouvementDuDrone.RotationDroite(degres);
+                        telloVol.RotationDroite(degres);
                         break;
                     case "tournerAgauche":
-                        mouvementDuDrone.RotationGauche(degres);
+                        telloVol.RotationGauche(degres);
                         break;
                 } 
             } //Traduction de la commande de vol
