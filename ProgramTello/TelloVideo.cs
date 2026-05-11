@@ -5,6 +5,12 @@ namespace ProgramTello
 {
     public class TelloVideo
     {
+        private Tello _drone;
+
+        public TelloVideo(Tello drone) 
+        { 
+            _drone = drone;
+        }
 
         //------------------------------------------//
         //---------Gestion vidéo du Tello-----------//
@@ -21,28 +27,28 @@ namespace ProgramTello
         }
 
         // démarre le flux vidéo du drone
-        public void fluxVideoOn(Tello drone)
+        public bool fluxVideoOn()
         {
-            if (drone.StreamOn() == Tello.Response.OK)
+            if (_drone.StreamOn() == Tello.Response.OK)
             {
                 _cancelVideoSource = new CancellationTokenSource();
                 _cancelVideo = _cancelVideoSource.Token;
                 _videoTask = new Task(videoThread, _cancelVideo);
                 _videoTask.Start();
-                Console.WriteLine("Flux vidéo démarré");
-                Console.ReadLine();
+                return true;
             }
+            return false;
         }
 
         // arrete le flux vidéo du drone
-        public void fluxVideoOff(Tello drone)
+        public bool fluxVideoOff()
         {
-            if (drone.StreamOff() == Tello.Response.OK)
+            if (_drone.StreamOff() == Tello.Response.OK)
             {
                 _cancelVideoSource.Cancel();
-                Console.WriteLine("Flux vidéo arrêté");
-                Console.ReadLine();
+                return true;
             }
+            return false;
         }
 
 

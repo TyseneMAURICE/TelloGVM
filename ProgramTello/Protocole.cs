@@ -5,21 +5,28 @@ namespace ProgramTello
     public class Protocole
     {
 
+        private Tello _drone;
+
+        public ProgrammeTello(Tello drone)
+        {
+            _drone = drone;
+        }
+
 
         //---------[ Protocole ]---------\\
-        public bool checkBatterieFaible(Tello drone)
+        public bool checkBatterieFaible()
         {
 
-            int batterie = int.Parse(drone.Battery());
+            int batterie = int.Parse(_drone.Battery());
 
-            if ((batterie < 10) && (distaneToGround(drone) != 0))
+            if ((batterie < 10) && (distaneToGround() != 0))
 
             {
-                afficherWarning(">>>Batterie faible : " + drone.Battery() + "% restant");
+                afficherWarning(">>>Batterie faible : " + _drone.Battery() + "% restant");
                 afficherWarning(">>>atterissage d'urgence en cours...");
                 Console.ReadLine();
 
-                if (drone.Land() == Tello.Response.OK)
+                if (_drone.Land() == Tello.Response.OK)
                 {
                     afficherInfo(">>>Atterissage effectué");
                 }
@@ -45,43 +52,15 @@ namespace ProgramTello
         } //Lecture de l'historique du vol
 
         //---------[ Stats ]---------\\
-        public int flyOfTime(Tello drone)
+        public int flyOfTime()
         {
-            int flyTime = drone.State.time;
+            int flyTime = _drone.State.time;
             return flyTime;
         }   // recupére le temp de vol du drone
-        public int distaneToGround(Tello drone)
+        public int distaneToGround()
         {
-            int distance = drone.State.height;
+            int distance = _drone.State.height;
             return distance;
-        }
-
-        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
-        //-----------------------------------------------------[ MISE EN FORME AFFICHAGE CONSOLE ]---------------------------------------------------------\\
-        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
-        
-        // mise en forme des erreurs console
-        public void afficherErreur(String text)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("Erreur --  " + text);
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-
-        // mise en forme des warnings console
-        public void afficherWarning(String text)
-        {
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("Warning -- " + text);
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-
-        // mise en forme des infos console
-        public void afficherInfo(String text)
-        {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine("Info -- " + text);
-            Console.ForegroundColor = ConsoleColor.White;
         }
     }
 }

@@ -35,7 +35,7 @@ namespace TelloConsole
             Console.WriteLine("Initialize OpenCV.....");
             //-----[ MENU DE VOL ]-----\\
 
-            programTello.afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
+            afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
 
             // if (drone.TakeOff() == Tello.Response.OK)
             //{
@@ -90,9 +90,9 @@ namespace TelloConsole
                             {
                                 case "²":
 
-                                    if ((programTello.distaneToGround(drone) != 0) && (programTello.checkBatterieFaible(drone)))
+                                    if ((programTello.distaneToGround() != 0) && (programTello.checkBatterieFaible()))
                                     {
-                                        programTello.afficherErreur("/!\\ Impossible de démarrer le drone, il est déjà en vol /!\\");
+                                        afficherErreur("/!\\ Impossible de démarrer le drone, il est déjà en vol /!\\");
                                         break;
                                     }
 
@@ -203,11 +203,27 @@ namespace TelloConsole
                                     programTello.checkBatterieFaible();
                                     break; //Distance par rapport au sol
                                 case "o":
-                                    telloVideo.fluxVideoOn(drone);
-                                    break; //Stream lancé
+                                    if (telloVideo.fluxVideoOn())
+                                    {
+                                        afficherInfo("Flux vidéo démarré");
+                                        Console.ReadLine();
+                                    }
+                                    else
+                                    {
+                                        afficherErreur("/!\\ Impossible de démarrer le flux vidéo /!\\");
+                                    }
+                                        break; //Stream lancé
                                 case "p":
-                                    telloVideo.fluxVideoOff(drone);
-                                    break; //Stream stoppé
+                                    if (telloVideo.fluxVideoOff())
+                                    {
+                                        afficherInfo("Flux vidéo arrêté");
+                                        Console.ReadLine();
+                                    }
+                                    else
+                                    {
+                                        afficherErreur("/!\\ Impossible d'arrêter le flux vidéo /!\\");
+                                    }
+                                        break; //Stream stoppé
 
                                 case "3":
                                     quitter2 = false;
@@ -223,6 +239,35 @@ namespace TelloConsole
                 }
 
             }
+        }
+
+
+        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
+        //-----------------------------------------------------[ MISE EN FORME AFFICHAGE CONSOLE ]---------------------------------------------------------\\
+        //-------------------------------------------------------------------------------------------------------------------------------------------------\\
+
+        // mise en forme des erreurs console
+        public static void afficherErreur(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Erreur --  " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des warnings console
+        public static void afficherWarning(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Warning -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des infos console
+        public static void afficherInfo(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Info -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
         }
     }
 }
