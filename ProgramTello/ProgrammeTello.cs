@@ -1,4 +1,5 @@
-﻿using TelloLibrary;
+﻿using System.Text;
+using TelloLibrary;
 
 namespace ProgramTello
 {
@@ -20,25 +21,21 @@ namespace ProgramTello
             int batterie = int.Parse(_drone.Battery());
 
             if ((batterie < 10) && (distaneToGround() != 0))
-
             {
-                afficherWarning(">>>Batterie faible : " + _drone.Battery() + "% restant");
-                afficherWarning(">>>atterissage d'urgence en cours...");
-                Console.ReadLine();
-
-                if (_drone.Land() == Tello.Response.OK)
-                {
-                    afficherInfo(">>>Atterissage effectué");
-                }
-                else
-                {
-                    afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                }
                 return true;
             }
-
             return false;
-        } // fait atterir le drone si la batterie est inférieure à 10%
+        } // check la batterie du drone si elle est inférieure à 10%
+
+        public bool atterissageUrgence()
+        {
+            if (_drone.Land() == Tello.Response.OK)
+            {
+                return true;
+            }
+            return false;
+        } //Atterissage d'urgence du drone
+
         public void rembobiner(string[] CommandeUtilisateur)
         {
         } //Reviens au point de départ du Tello

@@ -82,6 +82,7 @@ namespace ProgramTello
             int distance = int.Parse(distance_degres); ;
             int degres = int.Parse(distance_degres); ;
             int repetition = int.Parse(s_repetition);
+            TelloVol telloVol = new TelloVol(drone);
 
             if ((distance < MINIMUM_DISTANCE) || (distance > MAXIMUM_DISTANCE))
             {
@@ -105,33 +106,33 @@ namespace ProgramTello
                 switch (commandeDeVol)
                 {
                     case "avancer":
-                        TelloVol.MouvementAvant(distance, drone);
+                        telloVol.MouvementAvant(distance);
                         break;
 
                     case "reculer":
-                        TelloVol.MouvementArriere(distance, drone);
+                        telloVol.MouvementArriere(distance);
                         break;
 
                     case "droite":
-                        TelloVol.MouvementDroite(distance, drone);
+                        telloVol.MouvementDroite(distance);
                         break;
 
                     case "gauche":
-                        TelloVol.MouvementGauche(distance, drone);
+                        telloVol.MouvementGauche(distance);
                         break;
 
                     case "monter":
-                        TelloVol.MouvementHaut(distance, drone);
+                        telloVol.MouvementHaut(distance);
                         break;
 
                     case "descendre":
-                        TelloVol.MouvementBas(distance, drone);
+                        telloVol.MouvementBas(distance);
                         break;
                     case "tourner":
-                        TelloVol.RotationDroite(degres, drone);
+                        telloVol.RotationDroite(degres);
                         break;
                     case "tournerAgauche":
-                        TelloVol.RotationGauche(degres, drone);
+                        telloVol.RotationGauche(degres);
                         break;
                 } //Traduction des commandes de vol
             } //Traduction de la commande de vol
