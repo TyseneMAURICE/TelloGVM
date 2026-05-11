@@ -1,6 +1,8 @@
 using ProgramTello;
+using System.IO;
 namespace TelloGUI
 {
+    
     public partial class Principale : Form
     {
 
@@ -184,16 +186,6 @@ namespace TelloGUI
         }
 
         //flux vidéo du drone
-
-        private void recupVideo_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog videoCapture = new OpenFileDialog();
-            videoCapture.Filter = "Fichiers vidéo (*.avi;*.mp4)|*.avi;*.mp4|Tous les fichiers (*.*)|*.*";
-            videoCapture.Multiselect = false;
-            videoCapture.CheckFileExists = true;
-            videoCapture.ShowDialog();
-        }
-
         private void fluxVideo_CheckedChanged(object sender, EventArgs e)
         {
             if (fluxVideo.Checked)
@@ -205,5 +197,18 @@ namespace TelloGUI
                 telloVideo.fluxVideoOff(drone);
             }
         }
+        
+        private void recupVideo_Click(object sender, EventArgs e)
+        {
+            string chemin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "tello_video.avi");
+            OpenFileDialog videoCapture = new OpenFileDialog();
+            videoCapture.Filter = "Fichiers vidéo (*.avi;*.mp4)|*.avi;*.mp4|Tous les fichiers (*.*)|*.*";
+            videoCapture.Multiselect = false;
+            videoCapture.CheckFileExists = true;
+            videoCapture.InitialDirectory = chemin;
+            videoCapture.ShowDialog();
+        }
+
+        
     }
 }
