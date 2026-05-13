@@ -36,7 +36,7 @@ namespace ProgramTello
             nombreDeLigne = commandeDeVolUtilisateur.Length;
         }
 
-        public void FiltrerFichier(string[] commandeDeVolUtilisateur, Tello drone)
+        public void ExecutionDuFichier(string[] commandeDeVolUtilisateur, Tello drone)
         {
             Protocole programTello = new Protocole(drone);
 
@@ -62,27 +62,15 @@ namespace ProgramTello
                 commandeDeVolUtilisateur[i] = commandeDeVolUtilisateur[i].Trim();
                 commandeDeVol = commandeDeVolUtilisateur[i].Split(' ');
 
-                //-----[ Filtrer les commandes ]-----\\
-                if (commandeDeVol[0] == ("démarrer")){
-                    TraductionCommandeDeVol("démarrer", "0", drone);
-                }
-                else
+                //-----[ Filtrer les commandes ]-----\\          
+                 if (!(commandeDeVol.Length >= 2))
                 {
-
-                }
-                if (commandeDeVol[0] == ("arrêter"))
-                {
-                    TraductionCommandeDeVol("arrêter", "0", drone);
-                }
-
-                if (!(commandeDeVol.Length >= 2))
-                    { 
                     if (commandeDeVol[0] == "répéter")
                     {
                         if (commandeDeVol[commandeDeVol.Length - 4] == "si")
                         {
 
-                        Console.WriteLine("Distace parcourue: " + distanceParcourue);
+                            Console.WriteLine("Distace parcourue: " + distanceParcourue);
                             condition = commandeDeVol[commandeDeVol.Length - 3];
                             signe = commandeDeVol[commandeDeVol.Length - 2];
                             conditionChiffre = int.Parse(commandeDeVol[commandeDeVol.Length - 1]);
@@ -183,7 +171,7 @@ namespace ProgramTello
                         } //Repetition avec condition
                         else
                         {
-                        Console.WriteLine(commandeDeVol[1]);
+                            Console.WriteLine(commandeDeVol[1]);
                             repetition = int.Parse(commandeDeVol[1]);
                             for (int j = 0; j < repetition; j++)
                             {
@@ -206,7 +194,7 @@ namespace ProgramTello
                     }//Aucune repetition
                      //Modèle de répétition: Repeter {Nombre de repetition} {Action}
 
-                } //Verifie que la ligne n'est pas vide
+                }
             }
         }
 

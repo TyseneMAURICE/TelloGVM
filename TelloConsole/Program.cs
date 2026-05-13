@@ -34,7 +34,6 @@ namespace TelloConsole
             mouvementDuDrone mouvementDuDrone = new mouvementDuDrone( drone );
 
             Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
-            Console.WriteLine("Initialize OpenCV.....");
             //-----[ MENU DE VOL ]-----\\
 
             afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
@@ -46,7 +45,7 @@ namespace TelloConsole
              Console.WriteLine(">>>Decollage reussis"); // démarrage message de réussite
 
             planDeVol.nombreDeLigne(cheminFichierPlanDeVol); //Nombre d'instruction -> Pour barre de progression
-            planDeVol.FiltrerFichier(planDeVol.lectureFichier(cheminFichierPlanDeVol), drone); // execution du projet
+            planDeVol.ExecutionDuFichier(planDeVol.lectureFichier(cheminFichierPlanDeVol), drone); // execution du projet
 
             while (quitter = !false)
             {
