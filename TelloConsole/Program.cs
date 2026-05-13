@@ -19,6 +19,7 @@ namespace TelloConsole
 
             int distance = 20;
             int degres = 45;
+            int distanceParcourue = 0;
 
             String saisiClavier = "";
 
@@ -29,6 +30,7 @@ namespace TelloConsole
             Tello drone = new Tello(ipAddress); //Connection du Tello
             Protocole programTello = new Protocole(drone);
             TelloVideo telloVideo = new TelloVideo(drone);
+            TelloPlanDeVol planDeVol = new TelloPlanDeVol();
             mouvementDuDrone mouvementDuDrone = new mouvementDuDrone( drone );
 
             Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
@@ -37,14 +39,14 @@ namespace TelloConsole
 
             afficherWarning(">>>" + drone.Battery() + "% de batterie restant"); //% de batterie
 
-            // if (drone.TakeOff() == Tello.Response.OK)
+           //  if (drone.TakeOff() == Tello.Response.OK)
             //{
-            //    Console.WriteLine(">>>Décollage effectué");
+              //  Console.WriteLine(">>>Décollage effectué");
             //} //démarrage du drone
-            // Console.WriteLine(">>>Decollage reussis"); // démarrage message de réussite
+             Console.WriteLine(">>>Decollage reussis"); // démarrage message de réussite
 
-            //TelloBuildFly.nombreDeLigne(cheminFichierPlanDeVol); //Nombre d'instruction -> Pour barre de progression
-            //TelloBuildFly.FiltrerFichier(TelloBuildFly.lectureFichier(cheminFichierPlanDeVol), drone); // execution du projet
+            planDeVol.nombreDeLigne(cheminFichierPlanDeVol); //Nombre d'instruction -> Pour barre de progression
+            planDeVol.FiltrerFichier(planDeVol.lectureFichier(cheminFichierPlanDeVol), drone); // execution du projet
 
             while (quitter = !false)
             {
@@ -102,14 +104,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                       
                                         break;
                                     }
 
@@ -126,14 +121,6 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
                                         break;
                                     }
                                     distance = mouvementDuDrone.AugmenterLaDistance(distance);
@@ -146,14 +133,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                       
                                         break;
                                     }
                                     distance = mouvementDuDrone.DiminuerLaDistance(distance);
@@ -166,14 +146,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                       
                                         break;
                                     }
                                     mouvementDuDrone.MouvementAvant(distance);
@@ -182,18 +155,12 @@ namespace TelloConsole
                                 case "s":
                                     if (programTello.checkBatterieFaible())
                                     {
+                                        distanceParcourue = distanceParcourue + distance;
                                         afficherWarning(">>>Batterie faible : " + drone.Battery() + "% restant");
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                       
                                         break;
                                     }
                                     mouvementDuDrone.MouvementArriere(distance);
@@ -206,15 +173,8 @@ namespace TelloConsole
                                         afficherWarning(">>>Batterie faible : " + drone.Battery() + "% restant");
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
+                                        distanceParcourue = distanceParcourue + distance;
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
                                         break;
                                     }
                                     mouvementDuDrone.MouvementGauche(distance);
@@ -227,15 +187,8 @@ namespace TelloConsole
                                         afficherWarning(">>>Batterie faible : " + drone.Battery() + "% restant");
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
+                                        distanceParcourue = distanceParcourue + distance;
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
                                         break;
                                     }
                                     mouvementDuDrone.MouvementDroite(distance);
@@ -247,15 +200,7 @@ namespace TelloConsole
                                         afficherWarning(">>>Batterie faible : " + drone.Battery() + "% restant");
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
-
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                        distanceParcourue = distanceParcourue + distance;
                                         break;
                                     }
                                     mouvementDuDrone.MouvementHaut(distance);
@@ -269,14 +214,6 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
                                         break;
                                     }
                                     mouvementDuDrone.MouvementBas(distance);
@@ -290,14 +227,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                     
                                         break;
                                     }
                                     mouvementDuDrone.RotationGauche(degres);
@@ -311,14 +241,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                     
                                         break;
                                     }
                                     mouvementDuDrone.RotationDroite(degres);
@@ -332,14 +255,6 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
                                         break;
                                     }
                                     Console.WriteLine(programTello.flyOfTime() + " secondes");
@@ -355,14 +270,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                       
                                         break;
                                     }
                                     break; //Distance par rapport au sol
@@ -373,14 +281,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");                     
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                        
                                         break;
                                     }
 
@@ -411,14 +312,7 @@ namespace TelloConsole
                                         afficherWarning(">>>atterissage d'urgence en cours...");
                                         Console.ReadLine();
 
-                                        if (programTello.atterissageUrgence())
-                                        {
-                                            afficherInfo(">>>Atterissage effectué");
-                                        }
-                                        else
-                                        {
-                                            afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
-                                        }
+                                      
                                         break;
                                     }
                                     break; //Stream stoppé

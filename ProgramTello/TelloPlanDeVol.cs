@@ -10,8 +10,9 @@ using System.Runtime.ConstrainedExecution;
 
 namespace ProgramTello
 {
-    public class TelloBuildFly
+    public class TelloPlanDeVol
     {
+        int distanceParcourue = 0; 
         public string[] lectureFichier(string cheminDuFichier)
         {
             if (!File.Exists(cheminDuFichier)){
@@ -35,13 +36,24 @@ namespace ProgramTello
             nombreDeLigne = commandeDeVolUtilisateur.Length;
         }
 
-        public void FiltrerFichier(string[] commandeDeVolUtilisateur)
+        public void FiltrerFichier(string[] commandeDeVolUtilisateur, Tello drone)
         {
+            Protocole programTello = new Protocole(drone);
+
             //-----[ Variables ]-----\\
             string[] commandeDeVol;
             string mouvement;
             string distance;
-            string repetition;
+            int repetition;
+            const int CHIFFRE_PAIR = 2;
+
+            string condition = "batterie";
+            string signe = "==";
+            int conditionChiffre = 0;
+
+            int niveauDeBatterie = 0;
+            int hauteurDuDrone = 0;
+            int tempDeVol = 0;
 
             for (int i = 0; i < commandeDeVolUtilisateur.Length; i++)
             {
@@ -49,51 +61,215 @@ namespace ProgramTello
                 commandeDeVolUtilisateur[i] = commandeDeVolUtilisateur[i].ToLower();
                 commandeDeVolUtilisateur[i] = commandeDeVolUtilisateur[i].Trim();
                 commandeDeVol = commandeDeVolUtilisateur[i].Split(' ');
-                commandeDeVol[0].Trim();
-                commandeDeVol[1].Trim();
-                commandeDeVol[2].Trim();
-                commandeDeVol[3].Trim();
 
                 //-----[ Filtrer les commandes ]-----\\
-
-                mouvement = commandeDeVol[0];
-                distance = commandeDeVol[1];
-                repetition = "1";
-                if (commandeDeVol[0] == "répéter")
+                if (commandeDeVol[0] == ("démarrer")){
+                    TraductionCommandeDeVol("démarrer", "0", drone);
+                }
+                else
                 {
-                    mouvement = commandeDeVol[2];
-                    distance = commandeDeVol[3];
-                    repetition = commandeDeVol[2];
-                 TraductionCommandeDeVol(mouvement, distance, repetition);
-                } 
-                else {
-                    TraductionCommandeDeVol(mouvement, distance, repetition);
-                }//Vérifie si il y a une répétition
+
+                }
+                if (commandeDeVol[0] == ("arrêter"))
+                {
+                    TraductionCommandeDeVol("arrêter", "0", drone);
+                }
+
+                if (!(commandeDeVol.Length >= 2))
+                    { 
+                    if (commandeDeVol[0] == "répéter")
+                    {
+                        if (commandeDeVol[commandeDeVol.Length - 4] == "si")
+                        {
+
+                        Console.WriteLine("Distace parcourue: " + distanceParcourue);
+                            condition = commandeDeVol[commandeDeVol.Length - 3];
+                            signe = commandeDeVol[commandeDeVol.Length - 2];
+                            conditionChiffre = int.Parse(commandeDeVol[commandeDeVol.Length - 1]);
+
+                            niveauDeBatterie = int.Parse(drone.Battery());
+                            hauteurDuDrone = programTello.distaneToGround();
+                            tempDeVol = programTello.flyOfTime();
+
+                            switch (signe)
+                            {
+                                case ">":
+                                    signe = ">";
+                                    break;
+
+                                case "<":
+                                    signe = "<";
+                                    break;
+
+                                case "=":
+                                    signe = "==";
+                                    break;
+
+                                case ">=":
+                                    signe = ">=";
+                                    break;
+
+                                case "<=":
+                                    signe = "<=";
+                                    break;
+
+                            }
+                            switch (condition)
+                            {
+                                case "batterie":
+
+                                    while (TestRepetitionCondition(niveauDeBatterie, signe, conditionChiffre))
+                                    {
+                                        for (int y = 1; y < commandeDeVol.Length - 3; y = y + CHIFFRE_PAIR)
+                                        {
+
+                                            TraductionCommandeDeVol(commandeDeVol[y], commandeDeVol[y + 1], drone);
+                                            if (!TestRepetitionCondition(niveauDeBatterie, signe, conditionChiffre))
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    }
+
+                                    break;//Niveau de batterie
+
+                                case "hauteur":
+                                    while (TestRepetitionCondition(hauteurDuDrone, signe, conditionChiffre))
+                                    {
+                                        for (int y = 1; y < commandeDeVol.Length - 3; y = y + CHIFFRE_PAIR)
+                                        {
+                                            TraductionCommandeDeVol(commandeDeVol[y], commandeDeVol[y + 1], drone);
+                                            if (!TestRepetitionCondition(hauteurDuDrone, signe, conditionChiffre))
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    break;//Hauteur
+
+                                case "distance":
+
+                                    while (TestRepetitionCondition(distanceParcourue, signe, conditionChiffre))
+                                    {
+                                        for (int y = 1; y < commandeDeVol.Length - 3; y = y + CHIFFRE_PAIR)
+                                        {
+
+                                            TraductionCommandeDeVol(commandeDeVol[y], commandeDeVol[y + 1], drone);
+                                            if (!TestRepetitionCondition(distanceParcourue, signe, conditionChiffre))
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    break;//Distance = distance parcourue
+
+                                case "temp":
 
 
+                                    while (TestRepetitionCondition(tempDeVol, signe, conditionChiffre))
+                                    {
+                                        for (int y = 1; y < commandeDeVol.Length - 3; y = y + CHIFFRE_PAIR)
+                                        {
+
+                                            TraductionCommandeDeVol(commandeDeVol[y], commandeDeVol[y + 1], drone);
+                                            if (!TestRepetitionCondition(tempDeVol, signe, conditionChiffre))
+                                            {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    break;//Temp de vol
+                            }
+                        } //Repetition avec condition
+                        else
+                        {
+                        Console.WriteLine(commandeDeVol[1]);
+                            repetition = int.Parse(commandeDeVol[1]);
+                            for (int j = 0; j < repetition; j++)
+                            {
+                                for (int y = 2; y < commandeDeVol.Length; y = y + CHIFFRE_PAIR)
+                                {
+                                    mouvement = commandeDeVol[y].Trim();
+                                    distance = commandeDeVol[y + 1].Trim();
+                                    TraductionCommandeDeVol(mouvement, distance, drone);
+                                }
+                            }
+                        }//Repetition avec chiffre
+                    }
+
+                    else
+                    {
+                        mouvement = commandeDeVol[0];
+                        distance = commandeDeVol[1];
+                        TraductionCommandeDeVol(mouvement, distance, drone);
+
+                    }//Aucune repetition
+                     //Modèle de répétition: Repeter {Nombre de repetition} {Action}
+
+                } //Verifie que la ligne n'est pas vide
             }
         }
 
-        public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, string s_repetition, Tello drone)
+        public bool TestRepetitionCondition(int valeur1, string signe, int valeur2)
+        {
+            bool test = false;
+            switch (signe)
+            {
+                case "<":
+                    if (valeur1 < valeur2)
+                    {
+                        test = true;
+                    }
+                    break;
+                case ">":
+                    if (valeur1 > valeur2)
+                    {
+                        test = true;
+                    }
+                    break;
+                case "==":
+                    if (valeur1 == valeur2)
+                    {
+                        test = true;
+                    }
+                    break;
+                case "<=":
+                    if (valeur1 <= valeur2)
+                    {
+                        test = true;
+                    }
+                    break;
+                case ">=":
+                    if (valeur1 >= valeur2)
+                    {
+                        test = true;
+                    }
+                    break;
+            }return test;
+        } //Test pour le while de la repetition avec condition
+
+        public void TraductionCommandeDeVol(string commandeDeVol, string distance_degres, Tello drone)
         {
             mouvementDuDrone telloVol = new mouvementDuDrone(drone);
 
             int MAXIMUM_DISTANCE = 500; //En Cm
             int MINIMUM_DISTANCE = 20; //En Cm
+            String unite = "Cm";
 
             int distance = int.Parse(distance_degres); ;
             int degres = int.Parse(distance_degres); ;
-            int repetition = int.Parse(s_repetition);
 
             if ((distance < MINIMUM_DISTANCE) || (distance > MAXIMUM_DISTANCE))
             {
                 if (distance < MINIMUM_DISTANCE)
                 {
-                    distance = MINIMUM_DISTANCE;
+                    distance = MINIMUM_DISTANCE; // Mettre une erreur
+                    Console.WriteLine("/!\\ Distance inférieur à " + MINIMUM_DISTANCE + unite);
                 }
                 else
                 {
-                    distance = MAXIMUM_DISTANCE;
+                    distance = MAXIMUM_DISTANCE; // Mettre une erreur
+                    Console.WriteLine("/!\\ Distance supérieur à " + MAXIMUM_DISTANCE + unite);
                 }
             } //Vérification de la distance saisi par l'utilisateur est correcte
             if (degres < 0)
@@ -102,24 +278,26 @@ namespace ProgramTello
                 commandeDeVol = "tournerAgauche";
             } //Drone refuse les chiffres négatif donc passage de tourner à droite -> tourner à gauche
 
-            for (int i = 0; i < repetition; i++)
-            {
                 switch (commandeDeVol)
                 {
                     case "avancer":
                         telloVol.MouvementAvant(distance);
+                        distanceParcourue = distanceParcourue + distance;
                         break;
 
                     case "reculer":
                         telloVol.MouvementArriere(distance);
+                        distanceParcourue = distanceParcourue + distance;
                         break;
 
                     case "droite":
                         telloVol.MouvementDroite(distance);
+                        distanceParcourue = distanceParcourue + distance;
                         break;
 
                     case "gauche":
                         telloVol.MouvementGauche(distance);
+                        distanceParcourue = distanceParcourue + distance;
                         break;
 
                     case "monter":
@@ -135,8 +313,13 @@ namespace ProgramTello
                     case "tournerAgauche":
                         telloVol.RotationGauche(degres);
                         break;
-                } 
+                    case "démarrer":
+                        drone.Land();
+                        break;
+                    case "arrêter":
+                        drone.TakeOff();
+                        break;
             } //Traduction de la commande de vol
+            } 
         }
     }
-}

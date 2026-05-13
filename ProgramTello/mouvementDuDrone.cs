@@ -54,7 +54,7 @@ namespace ProgramTello
         public void MouvementBas(int distance) {
             if (_drone.MoveDown(distance) == Tello.Response.OK)
             {
-                Console.WriteLine(">>>Mouvement de droite executé.");
+                Console.WriteLine(">>>Mouvement vers le bas executé.");
             }
         }
 
