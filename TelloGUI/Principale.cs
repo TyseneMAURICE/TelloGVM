@@ -6,16 +6,22 @@ namespace TelloGUI
     public partial class Principale : Form
     {
 
-        TelloLibrary.Tello drone = new TelloLibrary.Tello("192.168.10.1");
+        TelloLibrary.Tello drone;
+        mouvementDuDrone telloV;
+        Protocole programme;
+        TelloVideo telloVideo;
+
         public Principale()
         {
             InitializeComponent();
+
+            drone = new TelloLibrary.Tello("192.168.10.1");
+            telloV = new mouvementDuDrone(drone);
+            programme = new Protocole(drone);
+            telloVideo = new TelloVideo(drone);
         }
 
 
-        mouvementDuDrone telloV = new TelloVol();
-        Protocole programme = new Protocole();
-        TelloVideo telloVideo = new TelloVideo();
 
 
         private void Principale_Load(object sender, EventArgs e)
@@ -61,8 +67,8 @@ namespace TelloGUI
         {
             drone.MoveForward(20);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -75,8 +81,8 @@ namespace TelloGUI
         {
             drone.MoveLeft(20);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -89,8 +95,8 @@ namespace TelloGUI
         {
             drone.MoveRight(20);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -103,8 +109,8 @@ namespace TelloGUI
         {
             drone.MoveBackward(20);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -117,8 +123,8 @@ namespace TelloGUI
         {
             drone.MoveUp(20);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -131,8 +137,8 @@ namespace TelloGUI
         {
             drone.MoveDown(20);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -145,8 +151,8 @@ namespace TelloGUI
         {
             drone.TurnClockwise(180);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -159,8 +165,8 @@ namespace TelloGUI
         {
             drone.TurnCounterClockwise(180);
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
             if (int.Parse(drone.Battery()) < 10)
             {
                 NvBatt.Text = drone.Battery() + " %";
@@ -174,15 +180,15 @@ namespace TelloGUI
         {
             drone.TakeOff();
             NvBatt.Text = drone.Battery() + " %";
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
         }
 
         private void Atterrir_Click(object sender, EventArgs e)
         {
             drone.Land();
-            Tvol.Text = programme.flyOfTime(drone).ToString() + " secondes";
-            NvHauteur.Text = programme.distaneToGround(drone).ToString() + " cm";
+            Tvol.Text = programme.flyOfTime().ToString() + " secondes";
+            NvHauteur.Text = programme.distaneToGround().ToString() + " cm";
         }
 
         //flux vidéo du drone
@@ -190,11 +196,11 @@ namespace TelloGUI
         {
             if (fluxVideo.Checked)
             {
-                telloVideo.fluxVideoOn(drone);
+                telloVideo.fluxVideoOn();
             }
             else
             {
-                telloVideo.fluxVideoOff(drone);
+                telloVideo.fluxVideoOff();
             }
         }
         
@@ -208,6 +214,7 @@ namespace TelloGUI
             videoCapture.InitialDirectory = chemin;
             videoCapture.ShowDialog();
         }
+
 
         
     }
