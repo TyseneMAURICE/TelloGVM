@@ -47,6 +47,10 @@
             rotationGauche = new Button();
             recupVideo = new Button();
             fluxVideo = new CheckBox();
+            script = new Button();
+            Éditer = new Button();
+            axWindowsMediaPlayer1 = new AxWMPLib.AxWindowsMediaPlayer();
+            ((System.ComponentModel.ISupportInitialize)axWindowsMediaPlayer1).BeginInit();
             SuspendLayout();
             // 
             // flecheDroite
@@ -221,11 +225,43 @@
             fluxVideo.UseVisualStyleBackColor = true;
             fluxVideo.CheckedChanged += fluxVideo_CheckedChanged;
             // 
+            // script
+            // 
+            script.Location = new Point(860, 22);
+            script.Name = "script";
+            script.Size = new Size(179, 29);
+            script.TabIndex = 22;
+            script.Text = "Éxécuter un fichier (script)";
+            script.UseVisualStyleBackColor = true;
+            script.Click += script_Click;
+            // 
+            // Éditer
+            // 
+            Éditer.Location = new Point(744, 22);
+            Éditer.Name = "Éditer";
+            Éditer.Size = new Size(110, 29);
+            Éditer.TabIndex = 23;
+            Éditer.Text = "Éditer un fichier";
+            Éditer.UseVisualStyleBackColor = true;
+            // 
+            // axWindowsMediaPlayer1
+            // 
+            axWindowsMediaPlayer1.Enabled = true;
+            axWindowsMediaPlayer1.Location = new Point(185, 118);
+            axWindowsMediaPlayer1.Name = "axWindowsMediaPlayer1";
+            axWindowsMediaPlayer1.OcxState = (AxHost.State)resources.GetObject("axWindowsMediaPlayer1.OcxState");
+            axWindowsMediaPlayer1.Size = new Size(588, 373);
+            axWindowsMediaPlayer1.TabIndex = 24;
+            axWindowsMediaPlayer1.Visible = false;
+            // 
             // Principale
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
+            Controls.Add(axWindowsMediaPlayer1);
+            Controls.Add(Éditer);
+            Controls.Add(script);
             Controls.Add(fluxVideo);
             Controls.Add(recupVideo);
             Controls.Add(rotationGauche);
@@ -246,6 +282,7 @@
             Controls.Add(flecheDroite);
             Name = "Principale";
             Text = "Tello";
+            ((System.ComponentModel.ISupportInitialize)axWindowsMediaPlayer1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -270,5 +307,8 @@
         private Button rotationGauche;
         private Button recupVideo;
         private CheckBox fluxVideo;
+        private Button script;
+        private Button Éditer;
+        private AxWMPLib.AxWindowsMediaPlayer axWindowsMediaPlayer1;
     }
 }
