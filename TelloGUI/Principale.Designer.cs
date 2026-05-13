@@ -135,21 +135,21 @@
             // 
             // Monter
             // 
-            Monter.Location = new Point(12, 176);
+            Monter.Image = (Image)resources.GetObject("Monter.Image");
+            Monter.Location = new Point(60, 305);
             Monter.Name = "Monter";
-            Monter.Size = new Size(75, 23);
+            Monter.Size = new Size(35, 90);
             Monter.TabIndex = 11;
-            Monter.Text = "Monter";
             Monter.UseVisualStyleBackColor = true;
             Monter.Click += Monter_Click;
             // 
             // Descendre
             // 
-            Descendre.Location = new Point(12, 205);
+            Descendre.Image = (Image)resources.GetObject("Descendre.Image");
+            Descendre.Location = new Point(60, 441);
             Descendre.Name = "Descendre";
-            Descendre.Size = new Size(75, 23);
+            Descendre.Size = new Size(35, 90);
             Descendre.TabIndex = 12;
-            Descendre.Text = "Descendre";
             Descendre.UseVisualStyleBackColor = true;
             Descendre.Click += Descendre_Click;
             // 
@@ -202,7 +202,7 @@
             // 
             // recupVideo
             // 
-            recupVideo.Location = new Point(12, 275);
+            recupVideo.Location = new Point(12, 201);
             recupVideo.Name = "recupVideo";
             recupVideo.Size = new Size(131, 23);
             recupVideo.TabIndex = 20;
@@ -213,7 +213,7 @@
             // fluxVideo
             // 
             fluxVideo.AutoSize = true;
-            fluxVideo.Location = new Point(12, 250);
+            fluxVideo.Location = new Point(12, 176);
             fluxVideo.Name = "fluxVideo";
             fluxVideo.Size = new Size(167, 19);
             fluxVideo.TabIndex = 21;

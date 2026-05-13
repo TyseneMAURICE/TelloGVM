@@ -170,6 +170,28 @@
         2xriN7jSelu6cK/5MohnA/FsIJ4NxLOBeDYQzwbi2UA8G78RrCx8dI7wpQAAAABJRU5ErkJggg==
 </value>
   </data>
+  <data name="Monter.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAB0AAABbCAYAAACPko5+AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wgAADsIBFShKgAAAARVJREFUaEPtjdGKhDAQBPP/P31Hlj1xK9Gejrhy0AXzYrqs9vMAjR++wf+Jtta2
+        W8G29sHVcNlg6PYoI0dXRS75Y3UVDlf8mXOK6YI/WbkzhlfKV2/G9pXj6lVc8vrCEW8bm2+z3Xs7Dk7G
+        w6n32fY0Svhe3XA/jR7BnbvdXe0nHW5X9h/RChOZkwHut2iViczJFDo1680gF6N/PBLtPBLtWBaDiSos
+        i8FEFZbFYKIKy2IwUYVlMZiowrIYTFRhWQwmqrAsBhNVWBaDiSosi8FEFZbFYKIKy2IwUYVlMZiowrIY
+        TFRhWQwmqrAsBhNVWBaDiSosi8FEFZbFYKIKy2IwUYVlMfiVaOdqsLNuXiDRW0n0Vn4BTsegPnz4bTgA
+        AAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="Descendre.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAB0AAABbCAYAAACPko5+AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wgAADsIBFShKgAAAATJJREFUaEPtkEFuwzAQxPz/T7dwMDVUKhNpHLQ9dAjsxeIuAR8ff8DBD79Boz9K
+        o0uO47gmJd9A8E44swWDjToyWzDYqCOzBYONOjJbMNioI7MFg406Mlsw2KgjswWDjToyWzDYqCOzBYON
+        OjJbMNioI7MFg406Mlsw2KgjswWDjToyWzDYqCOzBYONOjJbMNioI7MFg406Mlsw2KgjswWDjToyWzDY
+        qCOzBYNxNF04YTC98YjeWJom4Yomy9zZ3TuRnx+gv7NzMvjzgdURujf86cPyEL3UfdjTx8VBvu8612xJ
+        OMq3nfdvk8ivvFdv9Kb/Qomz47i5GkPvgvK7Q+YvA1y+M894/nWAR5Jx+JcBHlvNirUheNjNDnvWACNp
+        8GTfFAwlsS/yDYTvcG/rTf5P9BNfCqA+3xyRQAAAAABJRU5ErkJggg==
+</value>
+  </data>
   <data name="rotationDroite.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAxCAYAAAC78KvKAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
