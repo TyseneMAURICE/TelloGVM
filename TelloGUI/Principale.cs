@@ -196,7 +196,11 @@ namespace TelloGUI
         //méthode pour éxécuter un script de commandes préenregistré pour le drone
         private void script_Click(object sender, EventArgs e)
         {
-            //planDeVol.executerPlanDeVol(drone);
+            OpenFileDialog videoCapture = new OpenFileDialog();
+            videoCapture.Filter = "Fichiers texte (*.txt)";
+            videoCapture.Multiselect = false;
+            videoCapture.CheckFileExists = true;
+          
         }
     }
 }
