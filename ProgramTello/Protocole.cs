@@ -7,7 +7,7 @@ namespace ProgramTello
 
         private Tello _drone;
 
-        public ProgrammeTello(Tello drone)
+        public Protocole(Tello drone)
         {
             _drone = drone;
         }

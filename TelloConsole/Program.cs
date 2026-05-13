@@ -27,8 +27,8 @@ namespace TelloConsole
 
             //-----[ Initialisation ]-----\\
             Tello drone = new Tello(ipAddress); //Connection du Tello
-            Protocole programTello = new Protocole();
-            TelloVideo telloVideo = new TelloVideo();
+            Protocole programTello = new Protocole(drone);
+            TelloVideo telloVideo = new TelloVideo(drone);
             mouvementDuDrone mouvementDuDrone = new mouvementDuDrone( drone );
 
             Console.WriteLine("Preparation " + DateTime.Now.ToString() + " session.");
