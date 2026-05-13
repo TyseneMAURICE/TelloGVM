@@ -1,5 +1,7 @@
 using ProgramTello;
 using System.IO;
+using System.Windows.Controls;
+using System.Windows.Media;
 namespace TelloGUI
 {
     
@@ -212,10 +214,24 @@ namespace TelloGUI
             videoCapture.Multiselect = false;
             videoCapture.CheckFileExists = true;
             videoCapture.InitialDirectory = chemin;
+            //Boîte de dialogue pour choisir un fichier vidéo
             videoCapture.ShowDialog();
+
+            //ouverture de la  vidéo
+            MediaElement mediaElement = new MediaElement();
+            try
+            {
+                mediaElement.Source = new Uri(videoCapture.FileName);
+                mediaElement.LoadedBehavior = MediaState.Manual;
+                mediaElement.UnloadedBehavior = MediaState.Manual;
+                mediaElement.Play();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erreur lors de la lecture de la vidéo : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
         }
 
-
-        
     }
 }

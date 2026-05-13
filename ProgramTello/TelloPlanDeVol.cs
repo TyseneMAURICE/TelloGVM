@@ -35,7 +35,7 @@ namespace ProgramTello
             nombreDeLigne = commandeDeVolUtilisateur.Length;
         }
 
-        public void FiltrerFichier(string[] commandeDeVolUtilisateur)
+        public void FiltrerFichier(string[] commandeDeVolUtilisateur, Tello drone)
         {
             //-----[ Variables ]-----\\
             string[] commandeDeVol;
@@ -64,10 +64,10 @@ namespace ProgramTello
                     mouvement = commandeDeVol[2];
                     distance = commandeDeVol[3];
                     repetition = commandeDeVol[2];
-                 TraductionCommandeDeVol(mouvement, distance, repetition);
+                 TraductionCommandeDeVol(mouvement, distance, repetition,drone);
                 } 
                 else {
-                    TraductionCommandeDeVol(mouvement, distance, repetition);
+                    TraductionCommandeDeVol(mouvement, distance, repetition,drone);
                 }//Vérifie si il y a une répétition
 
 

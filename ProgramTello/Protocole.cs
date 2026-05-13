@@ -27,7 +27,7 @@ namespace ProgramTello
             return false;
         } // check la batterie du drone si elle est inférieure à 10%
 
-            {
+           /// {
                 //afficherWarning(">>>Batterie faible : " + _drone.Battery() + "% restant");
                 //afficherWarning(">>>atterissage d'urgence en cours...");
                 //Console.ReadLine();
@@ -40,10 +40,10 @@ namespace ProgramTello
                 //{
                 //    afficherErreur("/!\\ problème lors de la tentative d'atterissage /!\\");
                 //}
-                return true;
-            }
-            return false;
-        } //Atterissage d'urgence du drone
+               // return true;
+            //}
+           // return false;
+       // } //Atterissage d'urgence du drone
 
         public void rembobiner(string[] CommandeUtilisateur)
         {
