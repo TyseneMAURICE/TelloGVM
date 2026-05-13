@@ -68,5 +68,29 @@ namespace ProgramTello
             int distance = _drone.State.height;
             return distance;
         }
+
+        //---------[ Message ]---------\\
+        public static void afficherErreur(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Erreur --  " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des warnings console
+        public static void afficherWarning(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Warning -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        // mise en forme des infos console
+        public static void afficherInfo(String text)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Info -- " + text);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
     }
 }
