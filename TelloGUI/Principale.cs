@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 namespace TelloGUI
 {
-    
+
     public partial class Principale : Form
     {
 
@@ -12,6 +12,7 @@ namespace TelloGUI
         mouvementDuDrone telloV;
         Protocole programme;
         TelloVideo telloVideo;
+        TelloPlanDeVol planDeVol;
 
         public Principale()
         {
@@ -21,6 +22,7 @@ namespace TelloGUI
             telloV = new mouvementDuDrone(drone);
             programme = new Protocole(drone);
             telloVideo = new TelloVideo(drone);
+            planDeVol = new TelloPlanDeVol();
         }
 
 
@@ -28,40 +30,7 @@ namespace TelloGUI
 
         private void Principale_Load(object sender, EventArgs e)
         {
-            var saisiClavier = "";
-            switch (saisiClavier)
-            {
-                case "z":
-                    FlecheHaut_Click(sender, e);
-                    break;
-                case "q":
-                    FlecheGauche_Click(sender, e);
-                    break;
-                case "s":
-                    FlecheBas_Click(sender, e);
-                    break;
-                case "d":
-                    flecheDroite_Click(sender, e);
-                    break;
-                case "e":
-                    rotationDroite_Click(sender, e);
-                    break;
-                case "a":
-                    rotationGauche_Click(sender, e);
-                    break;
-                case "m":
-                    Monter_Click(sender, e);
-                    break;
-                case "l":
-                    Descendre_Click(sender, e);
-                    break;
-                case "n":
-                    Atterrir_Click(sender, e);
-                    break;
-                case "o":
-                    button1_Click(sender, e);
-                    break;
-            }
+
         }
 
         //direction-mvt
@@ -205,7 +174,7 @@ namespace TelloGUI
                 telloVideo.fluxVideoOff();
             }
         }
-        
+
         private void recupVideo_Click(object sender, EventArgs e)
         {
             string chemin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "tello_video.avi");
@@ -214,24 +183,20 @@ namespace TelloGUI
             videoCapture.Multiselect = false;
             videoCapture.CheckFileExists = true;
             videoCapture.InitialDirectory = chemin;
-            //Boîte de dialogue pour choisir un fichier vidéo
-            videoCapture.ShowDialog();
+            //Boîte de dialogue pour choisir un fichier vidéo et ouverture dans le lecteur intégré à l'application
+            if ( videoCapture.ShowDialog() == DialogResult.OK)
+            {
+                axWindowsMediaPlayer1.Visible = true;
+                axWindowsMediaPlayer1.URL = videoCapture.FileName;
+            }
 
-            //ouverture de la  vidéo
-            MediaElement mediaElement = new MediaElement();
-            try
-            {
-                mediaElement.Source = new Uri(videoCapture.FileName);
-                mediaElement.LoadedBehavior = MediaState.Manual;
-                mediaElement.UnloadedBehavior = MediaState.Manual;
-                mediaElement.Play();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erreur lors de la lecture de la vidéo : " + ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            
         }
 
+
+        //méthode pour éxécuter un script de commandes préenregistré pour le drone
+        private void script_Click(object sender, EventArgs e)
+        {
+            //planDeVol.executerPlanDeVol(drone);
+        }
     }
 }

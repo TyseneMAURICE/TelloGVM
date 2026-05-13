@@ -173,7 +173,7 @@
   <data name="Monter.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB0AAABbCAYAAACPko5+AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wgAADsIBFShKgAAAARVJREFUaEPtjdGKhDAQBPP/P31Hlj1xK9Gejrhy0AXzYrqs9vMAjR++wf+Jtta2
+        vAAADrwBlbxySQAAARVJREFUaEPtjdGKhDAQBPP/P31Hlj1xK9Gejrhy0AXzYrqs9vMAjR++wf+Jtta2
         W8G29sHVcNlg6PYoI0dXRS75Y3UVDlf8mXOK6YI/WbkzhlfKV2/G9pXj6lVc8vrCEW8bm2+z3Xs7Dk7G
         w6n32fY0Svhe3XA/jR7BnbvdXe0nHW5X9h/RChOZkwHut2iViczJFDo1680gF6N/PBLtPBLtWBaDiSos
         i8FEFZbFYKIKy2IwUYVlMZiowrIYTFRhWQwmqrAsBhNVWBaDiSosi8FEFZbFYKIKy2IwUYVlMZiowrIY
@@ -184,7 +184,7 @@
   <data name="Descendre.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB0AAABbCAYAAACPko5+AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wgAADsIBFShKgAAAATJJREFUaEPtkEFuwzAQxPz/T7dwMDVUKhNpHLQ9dAjsxeIuAR8ff8DBD79Boz9K
+        vAAADrwBlbxySQAAATJJREFUaEPtkEFuwzAQxPz/T7dwMDVUKhNpHLQ9dAjsxeIuAR8ff8DBD79Boz9K
         o0uO47gmJd9A8E44swWDjToyWzDYqCOzBYONOjJbMNioI7MFg406Mlsw2KgjswWDjToyWzDYqCOzBYON
         OjJbMNioI7MFg406Mlsw2KgjswWDjToyWzDYqCOzBYONOjJbMNioI7MFg406Mlsw2KgjswWDjToyWzDY
         qCOzBYNxNF04YTC98YjeWJom4Yomy9zZ3TuRnx+gv7NzMvjzgdURujf86cPyEL3UfdjTx8VBvu8612xJ
@@ -216,6 +216,16 @@
         GhwKgE2C+5rFUqizwIHXS8AtcAvcArfA/xaYpmkPzn1/XCqQZdkukOc5Pa3lUgF1+jEbHD4mwIXfk8Et
         8FUB7Am24NxbEJwWwCc4/YzHppXLKQF8K9J/CdI/J04CuqzR8CCSBAcigXEcn4Fp1tiUYF/ggkiAZuya
         tYpIYONs1ipOAtznPAcngSu5BX4AWvDDuA3wozoAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="axWindowsMediaPlayer1.OcxState" mimetype="application/x-microsoft.net.object.binary.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
+        LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAhU3lzdGVtLldpbmRvd3MuRm9ybXMu
+        QXhIb3N0K1N0YXRlAQAAAAREYXRhBwICAAAACQMAAAAPAwAAALcAAAACAQAAAAEAAAAAAAAAAAAAAACi
+        AAAAAQMAAAgAAAAAAAUAAAAAAAAA8D8DAAAAAAAFAAAAAAAAAAAACAACAAAAAAADAAEAAAALAP//AwAA
+        AAAACwD//wgAAgAAAAAAAwAyAAAACwAAAAgACgAAAGYAdQBsAGwAAAALAAAACwAAAAsA//8LAP//CwAA
+        AAgAAgAAAAAACAACAAAAAAAIAAIAAAAAAAgAAgAAAAAACwAAAMAHAABhAgAACw==
 </value>
   </data>
 </root>
