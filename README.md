@@ -39,17 +39,18 @@ Pour la partie graphique il suffit d'appuyer sur des boutons.
 
 Le plan de vol vous permet de faire voyager le drone d'un point A à un point B.
 
-### Condition:
+### Condition
 - Il faut un .txt
 - Il faut avoir un plan de vol concret, vous ne pouvez pas arrêtez le drone pendant le voyage
 - Il faut un chemin d'accès complet (du C:\ au .txt) voir -> [Tuto pour copier le chemin complet](https://www.win10.fr/copier-chemin-acces-complet-fichier-windows10)
 
-     ### Syntaxe
-```
-`#ffffff`ATTENTION -> Ne pas mettre l'unité, automatiquement en Cm
-ATTENTION -> Majuscule et minuscule ne dérange pas
-ATTENTION -> La distance doit être un chiffre entre 20 et 500
-```
+### Syntaxe
+
+>[!WARNING]
+ATTENTION -> Ne pas mettre l'unité, automatiquement en Cm
+ET Majuscule et minuscule ne dérange pas
+ET La distance doit être un chiffre entre 20 et 500
+
 
 ```
      Avancer (distance)
@@ -57,12 +58,14 @@ ATTENTION -> La distance doit être un chiffre entre 20 et 500
      Gauche  (distance) -> Vas à gauche
      Droite  (distance) -> Vas à droite
      Monter  (distance)
-    Descendre (distance)
-    Tourner (degrès positif) -> Tourne à droite
+     Descendre (distance)
+     Tourner (degrès positif) -> Tourne à droite
      Tourner (degrès négatif) -> Tourne à gauche
-   Repeter (nombre de fois) (mouvement) -> Répétition un certain nombre de fois tout les mouvement noté après
-   Repeter (mouvement) si (condition) (signe) (limite) -> Répétition avec une condition(batterie,hauteur,temp de vol, distance parcouru) un signe (>,=,<), et une limite par exemple batterie > 50
-   Condition -> batterie,hauteur,temp de vol, distance parcouru
-   Signe -> >,=,<
-   Limite -> Chiffre de 0 à 100
+     Repeter (nombre de fois) (mouvement) -> Répétition un certain nombre de fois tout les mouvement noté après
+     Repeter (mouvement) si (condition) (signe) (limite) -> Répétition avec une condition
 ```
+>[!WARNING]
+Condition -> batterie,hauteur,temp de vol, distance parcouru
+ET Signe -> >,=,<
+ET Limite -> Chiffre de 0 à 100
+
