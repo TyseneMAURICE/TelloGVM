@@ -12,7 +12,7 @@ Les contrôles du Tello pour la partie console.
 ```
      TOUCHE     |   COMMANDES
          0      |    Arrête le drone et quitte le vol manuel
-         ²      |    Démarre le drone ");
+         ²      |    Démarre le drone 
          &      |    Augmente la distance à parcourir de 10
          é      |    Diminue la distance à parcourir de 10
 
@@ -65,7 +65,7 @@ ET La distance doit être un chiffre entre 20 et 500
      Repeter (mouvement) si (condition) (signe) (limite) -> Répétition avec une condition
 ```
 >[!WARNING]
-Condition -> batterie,hauteur,temp de vol, distance parcouru
-ET Signe -> >,=,<
-ET Limite -> Chiffre de 0 à 100
+LEs conditions sont: batterie,hauteur,temp de vol, distance parcouru
+ET le signe= { >,=,< }
+ET la limite doit être un chiffre
 
