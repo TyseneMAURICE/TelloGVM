@@ -62,8 +62,10 @@ ET La distance doit être un chiffre entre 20 et 500
      Droite  (distance) -> Vas à droite
      Monter  (distance)
      Descendre (distance)
+
      Tourner (degrès positif) -> Tourne à droite
      Tourner (degrès négatif) -> Tourne à gauche
+
      Repeter (nombre de fois) (mouvement) -> Répétition un certain nombre de fois tout les mouvement noté après
      Repeter (mouvement) si (condition) (signe) (limite) -> Répétition avec une condition
 ```
