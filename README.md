@@ -45,8 +45,8 @@ Le plan de vol vous permet de faire voyager le drone d'un point A à un point B.
 - Il faut un chemin d'accès complet (du C:\ au .txt) voir -> [Tuto pour copier le chemin complet](https://www.win10.fr/copier-chemin-acces-complet-fichier-windows10)
 
      ### Syntaxe
-```diff
-ATTENTION -> Ne pas mettre l'unité, automatiquement en Cm
+```
+`#ffffff`ATTENTION -> Ne pas mettre l'unité, automatiquement en Cm
 ATTENTION -> Majuscule et minuscule ne dérange pas
 ATTENTION -> La distance doit être un chiffre entre 20 et 500
 ```
