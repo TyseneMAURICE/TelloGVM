@@ -18,8 +18,9 @@ namespace ProgramTello
             if (!File.Exists(cheminDuFichier)){
                 Console.WriteLine("/!\\Erreur de fichier, fichier introuvable");
             } //Verifier si le chemin existe
+            Console.WriteLine(">>>Fichier trouvé: " + cheminDuFichier);
             string[] commandeDeVolUtilisateur = File.ReadAllLines(cheminDuFichier);
-            Console.WriteLine(">>>Fichier trouvé");
+            
             for (int i = 0; i < commandeDeVolUtilisateur.Length; i++)
             {
                 Console.WriteLine(commandeDeVolUtilisateur[i]);
