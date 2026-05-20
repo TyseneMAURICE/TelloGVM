@@ -15,22 +15,24 @@ namespace ProgramTello
         int distanceParcourue = 0; 
         public string[] lectureFichier(string cheminDuFichier)
         {
-            if (!File.Exists(cheminDuFichier)){
+            cheminDuFichier = cheminDuFichier.Replace("\"", "").Trim();
+            string[] commandeDeVolUtilisateur = File.ReadAllLines(cheminDuFichier);
+            if (!File.Exists(cheminDuFichier))
+            {
                 Console.WriteLine("/!\\Erreur de fichier, fichier introuvable");
             } //Verifier si le chemin existe
-            string[] commandeDeVolUtilisateur = File.ReadAllLines(cheminDuFichier);
             Console.WriteLine(">>>Fichier trouvé");
             for (int i = 0; i < commandeDeVolUtilisateur.Length; i++)
             {
                 Console.WriteLine(commandeDeVolUtilisateur[i]);
             }
-
                 return commandeDeVolUtilisateur;
         } 
 
         public void nombreDeLigne(string cheminDuFichier)
         {
             int nombreDeLigne = 0;
+            cheminDuFichier = cheminDuFichier.Replace("\"", "").Trim();
             string[] commandeDeVolUtilisateur = File.ReadAllLines(cheminDuFichier);
             Console.WriteLine(">>>Nombre d'instruction: " + commandeDeVolUtilisateur.Length);
             nombreDeLigne = commandeDeVolUtilisateur.Length;
@@ -63,19 +65,27 @@ namespace ProgramTello
                 commandeDeVol = commandeDeVolUtilisateur[i].Split(' ');
 
                 //-----[ Filtrer les commandes ]-----\\          
-                 if (!(commandeDeVol.Length >= 2))
+
+                if (!(commandeDeVol.Length == 1))
                 {
                     if (commandeDeVol[0] == "répéter")
                     {
                         if (commandeDeVol[commandeDeVol.Length - 4] == "si")
                         {
 
-                            Console.WriteLine("Distace parcourue: " + distanceParcourue);
+                            Console.WriteLine("Distance parcourue: " + distanceParcourue);
                             condition = commandeDeVol[commandeDeVol.Length - 3];
                             signe = commandeDeVol[commandeDeVol.Length - 2];
                             conditionChiffre = int.Parse(commandeDeVol[commandeDeVol.Length - 1]);
 
-                            niveauDeBatterie = int.Parse(drone.Battery());
+                            if (!(drone.Battery() == "FAIL"))
+                            {
+                                niveauDeBatterie = int.Parse(drone.Battery());
+                            }
+                            else
+                            {
+                                Console.WriteLine("/!\\Niveau de batterie inconnue");
+                            }
                             hauteurDuDrone = programTello.distaneToGround();
                             tempDeVol = programTello.flyOfTime();
 
@@ -182,9 +192,10 @@ namespace ProgramTello
                                     TraductionCommandeDeVol(mouvement, distance, drone);
                                 }
                             }
-                        }//Repetition avec chiffre
-                    }
+                        }
 
+
+                    }
                     else
                     {
                         mouvement = commandeDeVol[0];
@@ -193,7 +204,10 @@ namespace ProgramTello
 
                     }//Aucune repetition
                      //Modèle de répétition: Repeter {Nombre de repetition} {Action}
-
+                } //Commande de base
+                else //Démarrer ou arrêter le drone
+                {
+                    TraductionCommandeDeVol(commandeDeVol[0], "0", drone);
                 }
             }
         }
@@ -244,22 +258,34 @@ namespace ProgramTello
             int MINIMUM_DISTANCE = 20; //En Cm
             String unite = "Cm";
 
-            int distance = int.Parse(distance_degres); ;
-            int degres = int.Parse(distance_degres); ;
+            int distance = int.Parse(distance_degres);
+            int degres = int.Parse(distance_degres);
 
-            if ((distance < MINIMUM_DISTANCE) || (distance > MAXIMUM_DISTANCE))
+            if (commandeDeVol != "répéter")
             {
-                if (distance < MINIMUM_DISTANCE)
+                if (commandeDeVol != "tourner")
                 {
-                    distance = MINIMUM_DISTANCE; // Mettre une erreur
-                    Console.WriteLine("/!\\ Distance inférieur à " + MINIMUM_DISTANCE + unite);
+                    if (commandeDeVol != "démarrer")
+                    {
+                        if (commandeDeVol != "arrêter")
+                        {
+                            if ((distance < MINIMUM_DISTANCE) || (distance > MAXIMUM_DISTANCE))
+                            {
+                                if (distance < MINIMUM_DISTANCE)
+                                {
+                                    distance = MINIMUM_DISTANCE; // Mettre une erreur
+                                    Console.WriteLine("/!\\ Distance inférieur à " + MINIMUM_DISTANCE + unite + " Action faite -> " + commandeDeVol);
+                                }
+                                else
+                                {
+                                    distance = MAXIMUM_DISTANCE; // Mettre une erreur
+                                    Console.WriteLine("/!\\ Distance supérieur à " + MAXIMUM_DISTANCE + unite + " Action faite -> " + commandeDeVol);
+                                }
+                            }
+                        }
+                    }
                 }
-                else
-                {
-                    distance = MAXIMUM_DISTANCE; // Mettre une erreur
-                    Console.WriteLine("/!\\ Distance supérieur à " + MAXIMUM_DISTANCE + unite);
-                }
-            } //Vérification de la distance saisi par l'utilisateur est correcte
+            }//Vérification de la distance saisi par l'utilisateur est correcte
             if (degres < 0)
             {
                 degres = degres * (-1);
@@ -272,17 +298,14 @@ namespace ProgramTello
                         telloVol.MouvementAvant(distance);
                         distanceParcourue = distanceParcourue + distance;
                         break;
-
                     case "reculer":
                         telloVol.MouvementArriere(distance);
                         distanceParcourue = distanceParcourue + distance;
                         break;
-
                     case "droite":
                         telloVol.MouvementDroite(distance);
                         distanceParcourue = distanceParcourue + distance;
                         break;
-
                     case "gauche":
                         telloVol.MouvementGauche(distance);
                         distanceParcourue = distanceParcourue + distance;
@@ -291,16 +314,17 @@ namespace ProgramTello
                     case "monter":
                         telloVol.MouvementHaut(distance);
                         break;
-
                     case "descendre":
                         telloVol.MouvementBas(distance);
                         break;
+
                     case "tourner":
                         telloVol.RotationDroite(degres);
                         break;
                     case "tournerAgauche":
                         telloVol.RotationGauche(degres);
                         break;
+
                     case "démarrer":
                         drone.Land();
                         break;
