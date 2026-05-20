@@ -65,7 +65,7 @@ ET La distance doit être un chiffre entre 20 et 500
      Repeter (mouvement) si (condition) (signe) (limite) -> Répétition avec une condition
 ```
 >[!WARNING]
-LEs conditions sont: batterie,hauteur,temp de vol, distance parcouru
+Les conditions sont: batterie,hauteur,temp de vol, distance parcouru
 ET le signe= { >,=,< }
 ET la limite doit être un chiffre
 
