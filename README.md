@@ -53,6 +53,9 @@ ET La distance doit être un chiffre entre 20 et 500
 
 
 ```
+     Démarrer
+     Arrêter
+
      Avancer (distance)
      Reculer (distance)
      Gauche  (distance) -> Vas à gauche
