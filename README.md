@@ -8,7 +8,9 @@
 ## Contrôle du Tello
 
 Les contrôles du Tello pour la partie console.
-```     TOUCHE     |   COMMANDES
+
+```
+     TOUCHE     |   COMMANDES
          0      |    Arrête le drone et quitte le vol manuel
          ²      |    Démarre le drone ");
          &      |    Augmente la distance à parcourir de 10
@@ -28,7 +30,8 @@ Les contrôles du Tello pour la partie console.
          3      |    Donne la hauteur en Cm
 
          I      |    Enregistrement lancé
-         P      |    Enregistrement arrêté```
+         P      |    Enregistrement arrêté
+```
 
 Pour la partie graphique il suffit d'appuyer sur des boutons.
 
@@ -47,6 +50,7 @@ ATTENTION -> Ne pas mettre l'unité, automatiquement en Cm
 ATTENTION -> Majuscule et minuscule ne dérange pas
 ATTENTION -> La distance doit être un chiffre entre 20 et 500
 ```
+
 ```
      Avancer (distance)
      Reculer (distance)
@@ -60,4 +64,5 @@ ATTENTION -> La distance doit être un chiffre entre 20 et 500
    Repeter (mouvement) si (condition) (signe) (limite) -> Répétition avec une condition(batterie,hauteur,temp de vol, distance parcouru) un signe (>,=,<), et une limite par exemple batterie > 50
    Condition -> batterie,hauteur,temp de vol, distance parcouru
    Signe -> >,=,<
-   Limite -> Chiffre de 0 à 100```
+   Limite -> Chiffre de 0 à 100
+```
