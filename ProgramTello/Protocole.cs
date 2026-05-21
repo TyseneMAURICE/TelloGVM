@@ -17,13 +17,16 @@ namespace ProgramTello
         //---------[ Protocole ]---------\\
         public bool checkBatterieFaible()
         {
-
-            int batterie = int.Parse(_drone.Battery());
-
-            if ((batterie < 10) && (distaneToGround() != 0))
+            if (!(_drone.Battery() == "FAIL"))
+            {
+                int batterie = int.Parse(_drone.Battery()); 
+                if ((batterie < 10) && (distaneToGround() != 0))
             {
                 return true;
             }
+            }
+
+           
             return false;
         } // check la batterie du drone si elle est inférieure à 10%
 
