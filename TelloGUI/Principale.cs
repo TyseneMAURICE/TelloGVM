@@ -2,6 +2,8 @@ using ProgramTello;
 using System.IO;
 using System.Windows.Controls;
 using System.Windows.Media;
+using AxWMPLib;
+using System.Windows.Threading;
 namespace TelloGUI
 {
 
@@ -13,6 +15,7 @@ namespace TelloGUI
         Protocole programme;
         TelloVideo telloVideo;
         TelloPlanDeVol planDeVol;
+        
 
         public Principale()
         {
@@ -23,6 +26,7 @@ namespace TelloGUI
             programme = new Protocole(drone);
             telloVideo = new TelloVideo(drone);
             planDeVol = new TelloPlanDeVol();
+
         }
 
 
@@ -177,9 +181,9 @@ namespace TelloGUI
 
         private void recupVideo_Click(object sender, EventArgs e)
         {
-            string chemin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "tello_video.avi");
+            string chemin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "TelloVideos");
             OpenFileDialog videoCapture = new OpenFileDialog();
-            videoCapture.Filter = "Fichiers vidéo (*.avi;*.mp4)|*.avi;*.mp4|Tous les fichiers (*.*)|*.*";
+            videoCapture.Filter = "Fichiers vidéo (*.avi)|*.avi";
             videoCapture.Multiselect = false;
             videoCapture.CheckFileExists = true;
             videoCapture.InitialDirectory = chemin;
@@ -189,14 +193,25 @@ namespace TelloGUI
                 axWindowsMediaPlayer1.Visible = true;
                 axWindowsMediaPlayer1.URL = videoCapture.FileName;
             }
-
         }
+
+
+
 
 
         //méthode pour éxécuter un script de commandes préenregistré pour le drone
         private void script_Click(object sender, EventArgs e)
         {
-            //planDeVol.executerPlanDeVol(drone);
+            OpenFileDialog text = new OpenFileDialog();
+            text.Filter = "Fichiers texte (*.txt)|*.txt";
+            text.Multiselect = false;
+            text.CheckFileExists = true;*
+            if(text.ShowDialog() == DialogResult.OK)
+            {
+
+                planDeVol.ExecutionDuFichier(planDeVol.lectureFichier(text.FileName), drone);
+            }
+
         }
     }
 }
