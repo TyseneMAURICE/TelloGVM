@@ -48,7 +48,6 @@
             recupVideo = new Button();
             fluxVideo = new CheckBox();
             script = new Button();
-            Éditer = new Button();
             axWindowsMediaPlayer1 = new AxWMPLib.AxWindowsMediaPlayer();
             ((System.ComponentModel.ISupportInitialize)axWindowsMediaPlayer1).BeginInit();
             SuspendLayout();
@@ -235,15 +234,6 @@
             script.UseVisualStyleBackColor = true;
             script.Click += script_Click;
             // 
-            // Éditer
-            // 
-            Éditer.Location = new Point(744, 22);
-            Éditer.Name = "Éditer";
-            Éditer.Size = new Size(110, 29);
-            Éditer.TabIndex = 23;
-            Éditer.Text = "Éditer un fichier";
-            Éditer.UseVisualStyleBackColor = true;
-            // 
             // axWindowsMediaPlayer1
             // 
             axWindowsMediaPlayer1.Enabled = true;
@@ -260,7 +250,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1075, 595);
             Controls.Add(axWindowsMediaPlayer1);
-            Controls.Add(Éditer);
             Controls.Add(script);
             Controls.Add(fluxVideo);
             Controls.Add(recupVideo);
@@ -308,7 +297,6 @@
         private Button recupVideo;
         private CheckBox fluxVideo;
         private Button script;
-        private Button Éditer;
         private AxWMPLib.AxWindowsMediaPlayer axWindowsMediaPlayer1;
     }
 }

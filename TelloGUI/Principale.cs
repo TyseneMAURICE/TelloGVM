@@ -30,8 +30,6 @@ namespace TelloGUI
         }
 
 
-
-
         private void Principale_Load(object sender, EventArgs e)
         {
 
@@ -196,16 +194,13 @@ namespace TelloGUI
         }
 
 
-
-
-
         //méthode pour éxécuter un script de commandes préenregistré pour le drone
         private void script_Click(object sender, EventArgs e)
         {
             OpenFileDialog text = new OpenFileDialog();
             text.Filter = "Fichiers texte (*.txt)|*.txt";
             text.Multiselect = false;
-            text.CheckFileExists = true;*
+            text.CheckFileExists = true;
             if(text.ShowDialog() == DialogResult.OK)
             {
 
